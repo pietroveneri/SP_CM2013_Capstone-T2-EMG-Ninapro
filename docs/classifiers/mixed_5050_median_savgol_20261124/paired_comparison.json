@@ -1,0 +1,46 @@
+{
+  "new_subject": {
+    "subject": {
+      "no_filter_mean": 0.19118289220744036,
+      "no_filter_sd": 0.05765918124296145,
+      "filtered_mean": 0.1930114795781348,
+      "filtered_sd": 0.05895262892524532,
+      "mean_delta": 0.0018285873706944686,
+      "improved": 11,
+      "worsened": 11,
+      "tied": 0
+    },
+    "fold": {
+      "no_filter_mean": 0.21089432488514515,
+      "no_filter_sd": 0.017956761831147285,
+      "filtered_mean": 0.21255224867892517,
+      "filtered_sd": 0.017837613077599273,
+      "mean_delta": 0.0016579237937800252,
+      "improved": 4,
+      "worsened": 1,
+      "tied": 0
+    }
+  },
+  "within_subject": {
+    "subject": {
+      "no_filter_mean": 0.763966223898704,
+      "no_filter_sd": 0.04030081143343408,
+      "filtered_mean": 0.7615484046317978,
+      "filtered_sd": 0.041086204213254485,
+      "mean_delta": -0.0024178192669060557,
+      "improved": 6,
+      "worsened": 16,
+      "tied": 0
+    },
+    "fold": {
+      "no_filter_mean": 0.7629936328744942,
+      "no_filter_sd": 0.05943492054655386,
+      "filtered_mean": 0.7606767729691636,
+      "filtered_sd": 0.05948468474344541,
+      "mean_delta": -0.0023168599053307874,
+      "improved": 42,
+      "worsened": 68,
+      "tied": 0
+    }
+  }
+}
