@@ -1,0 +1,481 @@
+mode,model,channel,gesture,drop
+new_subject,Baseline,Ch 1,g01,-0.003395117295990072
+new_subject,Baseline,Ch 1,g02,0.011215758255329358
+new_subject,Baseline,Ch 1,g03,0.004359703861769082
+new_subject,Baseline,Ch 1,g04,-0.012850377637340754
+new_subject,Baseline,Ch 1,g05,-0.0031546410762457525
+new_subject,Baseline,Ch 1,g06,-0.007489634497176935
+new_subject,Baseline,Ch 1,g07,0.04596142444192365
+new_subject,Baseline,Ch 1,g08,-0.006855292517103488
+new_subject,Baseline,Ch 1,g09,-0.0004386155445219661
+new_subject,Baseline,Ch 1,g10,0.007995480745705389
+new_subject,Baseline,Ch 1,g11,-0.04348410996180378
+new_subject,Baseline,Ch 1,g12,0.005818408783268211
+new_subject,Baseline,Ch 2,g01,0.05800845790020822
+new_subject,Baseline,Ch 2,g02,0.1607301491697156
+new_subject,Baseline,Ch 2,g03,0.014230125454814948
+new_subject,Baseline,Ch 2,g04,0.029536348365434204
+new_subject,Baseline,Ch 2,g05,0.0042350959179080685
+new_subject,Baseline,Ch 2,g06,0.003299046490948529
+new_subject,Baseline,Ch 2,g07,0.02525303544795329
+new_subject,Baseline,Ch 2,g08,0.10147447120734375
+new_subject,Baseline,Ch 2,g09,0.008865599584246285
+new_subject,Baseline,Ch 2,g10,0.029550541331809805
+new_subject,Baseline,Ch 2,g11,-0.03527312243168001
+new_subject,Baseline,Ch 2,g12,0.0012670046769703792
+new_subject,Baseline,Ch 3,g01,0.004383620321994605
+new_subject,Baseline,Ch 3,g02,0.009308924146910797
+new_subject,Baseline,Ch 3,g03,-0.0036203800150977
+new_subject,Baseline,Ch 3,g04,-0.006971588000731405
+new_subject,Baseline,Ch 3,g05,-0.0031997325947581323
+new_subject,Baseline,Ch 3,g06,0.012279650520744718
+new_subject,Baseline,Ch 3,g07,0.01376841716297552
+new_subject,Baseline,Ch 3,g08,-0.01167338113041972
+new_subject,Baseline,Ch 3,g09,-0.02564363173929052
+new_subject,Baseline,Ch 3,g10,0.04523249709180879
+new_subject,Baseline,Ch 3,g11,-0.01889646655878899
+new_subject,Baseline,Ch 3,g12,-0.007426540340576586
+new_subject,Baseline,Ch 4,g01,0.03005088562256382
+new_subject,Baseline,Ch 4,g02,0.08990891153184531
+new_subject,Baseline,Ch 4,g03,0.025668608055909575
+new_subject,Baseline,Ch 4,g04,-0.02451714317728408
+new_subject,Baseline,Ch 4,g05,-0.02127050099556431
+new_subject,Baseline,Ch 4,g06,0.009811963480750413
+new_subject,Baseline,Ch 4,g07,0.03908130007102847
+new_subject,Baseline,Ch 4,g08,0.0031782041260502696
+new_subject,Baseline,Ch 4,g09,0.017870277712935322
+new_subject,Baseline,Ch 4,g10,0.001779452681864929
+new_subject,Baseline,Ch 4,g11,0.04565243284249059
+new_subject,Baseline,Ch 4,g12,-0.0263833290636506
+new_subject,Baseline,Ch 5,g01,0.08387743674467406
+new_subject,Baseline,Ch 5,g02,0.03139077176991455
+new_subject,Baseline,Ch 5,g03,0.020897623002928446
+new_subject,Baseline,Ch 5,g04,0.04059900438953409
+new_subject,Baseline,Ch 5,g05,0.0010679158919486447
+new_subject,Baseline,Ch 5,g06,-0.02508907394445918
+new_subject,Baseline,Ch 5,g07,0.014862492391777851
+new_subject,Baseline,Ch 5,g08,0.005110215855482538
+new_subject,Baseline,Ch 5,g09,0.012845586257384517
+new_subject,Baseline,Ch 5,g10,-0.009236458347237327
+new_subject,Baseline,Ch 5,g11,0.004337158213404671
+new_subject,Baseline,Ch 5,g12,0.004874175988079467
+new_subject,Baseline,Ch 6,g01,0.015426719853903873
+new_subject,Baseline,Ch 6,g02,-0.013884660331002135
+new_subject,Baseline,Ch 6,g03,0.0058898667665451
+new_subject,Baseline,Ch 6,g04,0.010848164551927234
+new_subject,Baseline,Ch 6,g05,-0.0028364931767336935
+new_subject,Baseline,Ch 6,g06,-0.017688813708281095
+new_subject,Baseline,Ch 6,g07,0.0015929352479705308
+new_subject,Baseline,Ch 6,g08,-0.0022880322512029445
+new_subject,Baseline,Ch 6,g09,0.010614074576875828
+new_subject,Baseline,Ch 6,g10,-0.03875564018172532
+new_subject,Baseline,Ch 6,g11,0.02281732356509157
+new_subject,Baseline,Ch 6,g12,-0.0034058537448403694
+new_subject,Baseline,Ch 7,g01,0.008453261283418768
+new_subject,Baseline,Ch 7,g02,0.07059943173121248
+new_subject,Baseline,Ch 7,g03,0.009408174019644527
+new_subject,Baseline,Ch 7,g04,0.14799994806684919
+new_subject,Baseline,Ch 7,g05,0.023036345493049955
+new_subject,Baseline,Ch 7,g06,0.01446981738160547
+new_subject,Baseline,Ch 7,g07,0.05758090597207694
+new_subject,Baseline,Ch 7,g08,0.014210132403494172
+new_subject,Baseline,Ch 7,g09,0.032055291867086035
+new_subject,Baseline,Ch 7,g10,0.06669761240890633
+new_subject,Baseline,Ch 7,g11,0.07179029447289421
+new_subject,Baseline,Ch 7,g12,-0.006920361562584562
+new_subject,Baseline,Ch 8,g01,0.011297633140449626
+new_subject,Baseline,Ch 8,g02,0.09387530751218066
+new_subject,Baseline,Ch 8,g03,0.017934479695699314
+new_subject,Baseline,Ch 8,g04,-0.020902559037131205
+new_subject,Baseline,Ch 8,g05,0.0014010435896725875
+new_subject,Baseline,Ch 8,g06,-0.0035065172283494784
+new_subject,Baseline,Ch 8,g07,0.004412908663406973
+new_subject,Baseline,Ch 8,g08,0.0038736294317225782
+new_subject,Baseline,Ch 8,g09,0.03291565725199988
+new_subject,Baseline,Ch 8,g10,0.001585979447251574
+new_subject,Baseline,Ch 8,g11,-0.009738505214989455
+new_subject,Baseline,Ch 8,g12,0.01229767419868705
+new_subject,Baseline,Ch 9,g01,0.031260363625959034
+new_subject,Baseline,Ch 9,g02,0.012873614163596678
+new_subject,Baseline,Ch 9,g03,0.02952042766412348
+new_subject,Baseline,Ch 9,g04,-0.024878799894058418
+new_subject,Baseline,Ch 9,g05,0.08016635756536446
+new_subject,Baseline,Ch 9,g06,0.007015663065696277
+new_subject,Baseline,Ch 9,g07,0.007484593296359022
+new_subject,Baseline,Ch 9,g08,0.03340330989379721
+new_subject,Baseline,Ch 9,g09,0.006615614793395847
+new_subject,Baseline,Ch 9,g10,0.02979379457878053
+new_subject,Baseline,Ch 9,g11,-0.015884680946162855
+new_subject,Baseline,Ch 9,g12,-0.0004095001096732792
+new_subject,Baseline,Ch 10,g01,0.017786111953396595
+new_subject,Baseline,Ch 10,g02,0.011189187362042875
+new_subject,Baseline,Ch 10,g03,0.001131243768881222
+new_subject,Baseline,Ch 10,g04,-0.06072430884769251
+new_subject,Baseline,Ch 10,g05,0.014263907681492204
+new_subject,Baseline,Ch 10,g06,0.06794171681388146
+new_subject,Baseline,Ch 10,g07,0.04021906435098073
+new_subject,Baseline,Ch 10,g08,0.02905477240453021
+new_subject,Baseline,Ch 10,g09,-0.00798344801209036
+new_subject,Baseline,Ch 10,g10,0.07025085694056125
+new_subject,Baseline,Ch 10,g11,0.025390149230407392
+new_subject,Baseline,Ch 10,g12,0.020773773567698273
+new_subject,Iteration 31,Ch 1,g01,-0.00022613743527340527
+new_subject,Iteration 31,Ch 1,g02,0.0070564943197557765
+new_subject,Iteration 31,Ch 1,g03,0.019162922584055664
+new_subject,Iteration 31,Ch 1,g04,-0.009352903819168992
+new_subject,Iteration 31,Ch 1,g05,-0.000592381025002772
+new_subject,Iteration 31,Ch 1,g06,0.0003672513695167124
+new_subject,Iteration 31,Ch 1,g07,0.027054967849404418
+new_subject,Iteration 31,Ch 1,g08,-0.012411907178679753
+new_subject,Iteration 31,Ch 1,g09,0.0073129120317848295
+new_subject,Iteration 31,Ch 1,g10,0.014978650814228866
+new_subject,Iteration 31,Ch 1,g11,-0.0039639804499939655
+new_subject,Iteration 31,Ch 1,g12,0.0014479154205716024
+new_subject,Iteration 31,Ch 2,g01,0.05025473709512232
+new_subject,Iteration 31,Ch 2,g02,0.2001831434351264
+new_subject,Iteration 31,Ch 2,g03,0.024093977585998988
+new_subject,Iteration 31,Ch 2,g04,0.01491704635689757
+new_subject,Iteration 31,Ch 2,g05,-0.022101894680596562
+new_subject,Iteration 31,Ch 2,g06,0.00393598724931033
+new_subject,Iteration 31,Ch 2,g07,0.03515685317419257
+new_subject,Iteration 31,Ch 2,g08,0.10080419573234976
+new_subject,Iteration 31,Ch 2,g09,-0.0013371884663034483
+new_subject,Iteration 31,Ch 2,g10,0.05244721046508855
+new_subject,Iteration 31,Ch 2,g11,-0.020253712317823063
+new_subject,Iteration 31,Ch 2,g12,0.009452842657004402
+new_subject,Iteration 31,Ch 3,g01,0.006632811596963275
+new_subject,Iteration 31,Ch 3,g02,0.010816641105883295
+new_subject,Iteration 31,Ch 3,g03,0.005109964406236234
+new_subject,Iteration 31,Ch 3,g04,0.004525923426817764
+new_subject,Iteration 31,Ch 3,g05,0.006474766993760808
+new_subject,Iteration 31,Ch 3,g06,0.014910296500975969
+new_subject,Iteration 31,Ch 3,g07,0.0047268524460875455
+new_subject,Iteration 31,Ch 3,g08,-0.016344239919658003
+new_subject,Iteration 31,Ch 3,g09,-0.018953878961274002
+new_subject,Iteration 31,Ch 3,g10,0.04036660182890913
+new_subject,Iteration 31,Ch 3,g11,-0.00791707902993019
+new_subject,Iteration 31,Ch 3,g12,-0.008194781292446876
+new_subject,Iteration 31,Ch 4,g01,0.014620934694902088
+new_subject,Iteration 31,Ch 4,g02,0.067973994466341
+new_subject,Iteration 31,Ch 4,g03,0.015983662131614895
+new_subject,Iteration 31,Ch 4,g04,-0.007605288531432144
+new_subject,Iteration 31,Ch 4,g05,-0.01124385919784158
+new_subject,Iteration 31,Ch 4,g06,0.04182808675166642
+new_subject,Iteration 31,Ch 4,g07,0.0192842695280185
+new_subject,Iteration 31,Ch 4,g08,-0.007262181531153806
+new_subject,Iteration 31,Ch 4,g09,0.019927152714943427
+new_subject,Iteration 31,Ch 4,g10,0.00766670928625825
+new_subject,Iteration 31,Ch 4,g11,0.024925491816971384
+new_subject,Iteration 31,Ch 4,g12,-0.024459626940507632
+new_subject,Iteration 31,Ch 5,g01,0.0681562963114964
+new_subject,Iteration 31,Ch 5,g02,0.0644505481654636
+new_subject,Iteration 31,Ch 5,g03,0.0011765666629251655
+new_subject,Iteration 31,Ch 5,g04,0.05001708779943188
+new_subject,Iteration 31,Ch 5,g05,0.0012604085942763102
+new_subject,Iteration 31,Ch 5,g06,-0.016573180421431643
+new_subject,Iteration 31,Ch 5,g07,0.022195078199030296
+new_subject,Iteration 31,Ch 5,g08,0.01764637718252888
+new_subject,Iteration 31,Ch 5,g09,-0.018904573154708715
+new_subject,Iteration 31,Ch 5,g10,0.003562895396347913
+new_subject,Iteration 31,Ch 5,g11,0.028662496828972275
+new_subject,Iteration 31,Ch 5,g12,-0.0076907136032946756
+new_subject,Iteration 31,Ch 6,g01,-0.004046206342322052
+new_subject,Iteration 31,Ch 6,g02,-0.00715825259375615
+new_subject,Iteration 31,Ch 6,g03,0.006308545535483353
+new_subject,Iteration 31,Ch 6,g04,0.06324416623463971
+new_subject,Iteration 31,Ch 6,g05,0.005895307804347674
+new_subject,Iteration 31,Ch 6,g06,-0.019859099198346924
+new_subject,Iteration 31,Ch 6,g07,0.003779887204103257
+new_subject,Iteration 31,Ch 6,g08,0.006530401817884687
+new_subject,Iteration 31,Ch 6,g09,0.0070751296282748665
+new_subject,Iteration 31,Ch 6,g10,-0.016207725639530688
+new_subject,Iteration 31,Ch 6,g11,0.01232949093970195
+new_subject,Iteration 31,Ch 6,g12,-0.012294097231520883
+new_subject,Iteration 31,Ch 7,g01,0.013403391765724543
+new_subject,Iteration 31,Ch 7,g02,0.03685259859607076
+new_subject,Iteration 31,Ch 7,g03,-0.0038613405842875224
+new_subject,Iteration 31,Ch 7,g04,0.18692765951678678
+new_subject,Iteration 31,Ch 7,g05,0.01253612770798898
+new_subject,Iteration 31,Ch 7,g06,0.052539890760460776
+new_subject,Iteration 31,Ch 7,g07,0.0782479435468025
+new_subject,Iteration 31,Ch 7,g08,0.00025304088494884424
+new_subject,Iteration 31,Ch 7,g09,0.013295236524462826
+new_subject,Iteration 31,Ch 7,g10,0.045524138217300086
+new_subject,Iteration 31,Ch 7,g11,0.08430004384374483
+new_subject,Iteration 31,Ch 7,g12,0.006913775406153788
+new_subject,Iteration 31,Ch 8,g01,0.00634443859136148
+new_subject,Iteration 31,Ch 8,g02,0.08292571982484767
+new_subject,Iteration 31,Ch 8,g03,0.0317489604038107
+new_subject,Iteration 31,Ch 8,g04,0.016127002536051392
+new_subject,Iteration 31,Ch 8,g05,0.015655829504768206
+new_subject,Iteration 31,Ch 8,g06,-0.00798859392164262
+new_subject,Iteration 31,Ch 8,g07,0.00834313587594777
+new_subject,Iteration 31,Ch 8,g08,-0.005219607248048211
+new_subject,Iteration 31,Ch 8,g09,0.00896986403964309
+new_subject,Iteration 31,Ch 8,g10,0.006704775502994157
+new_subject,Iteration 31,Ch 8,g11,0.03126355786770529
+new_subject,Iteration 31,Ch 8,g12,0.01166736161773016
+new_subject,Iteration 31,Ch 9,g01,0.021637961746004578
+new_subject,Iteration 31,Ch 9,g02,0.016423896703842276
+new_subject,Iteration 31,Ch 9,g03,0.032230309433110844
+new_subject,Iteration 31,Ch 9,g04,0.004947189863431493
+new_subject,Iteration 31,Ch 9,g05,0.10971711485653182
+new_subject,Iteration 31,Ch 9,g06,0.004110488529059186
+new_subject,Iteration 31,Ch 9,g07,0.01993828384668295
+new_subject,Iteration 31,Ch 9,g08,0.029584847766329497
+new_subject,Iteration 31,Ch 9,g09,0.004211271781726522
+new_subject,Iteration 31,Ch 9,g10,0.02703825998287908
+new_subject,Iteration 31,Ch 9,g11,-0.021152725436758016
+new_subject,Iteration 31,Ch 9,g12,-0.003836129119450608
+new_subject,Iteration 31,Ch 10,g01,0.02713360703622883
+new_subject,Iteration 31,Ch 10,g02,-0.025436883804665928
+new_subject,Iteration 31,Ch 10,g03,0.0029136473515786504
+new_subject,Iteration 31,Ch 10,g04,-0.021051588903826215
+new_subject,Iteration 31,Ch 10,g05,0.011374204444755407
+new_subject,Iteration 31,Ch 10,g06,0.11687962946513103
+new_subject,Iteration 31,Ch 10,g07,0.02530122772757174
+new_subject,Iteration 31,Ch 10,g08,0.015129824527285904
+new_subject,Iteration 31,Ch 10,g09,-0.000823661224246478
+new_subject,Iteration 31,Ch 10,g10,0.07455583064583766
+new_subject,Iteration 31,Ch 10,g11,0.021763683163053337
+new_subject,Iteration 31,Ch 10,g12,0.009051128324099834
+within_subject,Baseline,Ch 1,g01,0.09151017975624703
+within_subject,Baseline,Ch 1,g02,0.04888855727408993
+within_subject,Baseline,Ch 1,g03,0.1265734231968577
+within_subject,Baseline,Ch 1,g04,0.09577029037794985
+within_subject,Baseline,Ch 1,g05,0.0640948696992517
+within_subject,Baseline,Ch 1,g06,0.05322816641800581
+within_subject,Baseline,Ch 1,g07,0.1684566264977991
+within_subject,Baseline,Ch 1,g08,0.055894751064303846
+within_subject,Baseline,Ch 1,g09,0.11009622127428703
+within_subject,Baseline,Ch 1,g10,0.09448509343774682
+within_subject,Baseline,Ch 1,g11,0.1351274413040942
+within_subject,Baseline,Ch 1,g12,0.10467338439991523
+within_subject,Baseline,Ch 2,g01,0.1442085672426209
+within_subject,Baseline,Ch 2,g02,0.14018577278469327
+within_subject,Baseline,Ch 2,g03,0.11028841838199001
+within_subject,Baseline,Ch 2,g04,0.12668344259863756
+within_subject,Baseline,Ch 2,g05,0.12232909748682164
+within_subject,Baseline,Ch 2,g06,0.12115302265604001
+within_subject,Baseline,Ch 2,g07,0.1499271997762026
+within_subject,Baseline,Ch 2,g08,0.1928427776206374
+within_subject,Baseline,Ch 2,g09,0.12472409906752928
+within_subject,Baseline,Ch 2,g10,0.12454775686173881
+within_subject,Baseline,Ch 2,g11,0.14150688772143447
+within_subject,Baseline,Ch 2,g12,0.17587757970353018
+within_subject,Baseline,Ch 3,g01,0.11102177309635164
+within_subject,Baseline,Ch 3,g02,0.06595342891209768
+within_subject,Baseline,Ch 3,g03,0.08952043658143885
+within_subject,Baseline,Ch 3,g04,0.07708701860247547
+within_subject,Baseline,Ch 3,g05,0.11307693754908077
+within_subject,Baseline,Ch 3,g06,0.06389971022882965
+within_subject,Baseline,Ch 3,g07,0.1572877267177426
+within_subject,Baseline,Ch 3,g08,0.09614226034944649
+within_subject,Baseline,Ch 3,g09,0.08837932159002793
+within_subject,Baseline,Ch 3,g10,0.11092945958148037
+within_subject,Baseline,Ch 3,g11,0.05752125247244077
+within_subject,Baseline,Ch 3,g12,0.21717013828081747
+within_subject,Baseline,Ch 4,g01,0.07576452866447186
+within_subject,Baseline,Ch 4,g02,0.08103179600131698
+within_subject,Baseline,Ch 4,g03,0.06748235273978007
+within_subject,Baseline,Ch 4,g04,0.0504555004248342
+within_subject,Baseline,Ch 4,g05,0.05785148767230403
+within_subject,Baseline,Ch 4,g06,0.08717490637626399
+within_subject,Baseline,Ch 4,g07,0.07980521832770646
+within_subject,Baseline,Ch 4,g08,0.030241232791664397
+within_subject,Baseline,Ch 4,g09,0.07956337636185723
+within_subject,Baseline,Ch 4,g10,0.07465196709018322
+within_subject,Baseline,Ch 4,g11,0.06755607327867409
+within_subject,Baseline,Ch 4,g12,0.059368455402337296
+within_subject,Baseline,Ch 5,g01,0.03091043133719354
+within_subject,Baseline,Ch 5,g02,0.0225181190650368
+within_subject,Baseline,Ch 5,g03,0.01598466545264221
+within_subject,Baseline,Ch 5,g04,0.026616132013381682
+within_subject,Baseline,Ch 5,g05,0.03020747222526649
+within_subject,Baseline,Ch 5,g06,0.012938231200421311
+within_subject,Baseline,Ch 5,g07,0.01647318173778188
+within_subject,Baseline,Ch 5,g08,0.008359161971753742
+within_subject,Baseline,Ch 5,g09,0.016582708328753602
+within_subject,Baseline,Ch 5,g10,0.0016119084877348265
+within_subject,Baseline,Ch 5,g11,0.019633061329221272
+within_subject,Baseline,Ch 5,g12,0.010197455645413
+within_subject,Baseline,Ch 6,g01,0.04023703004932167
+within_subject,Baseline,Ch 6,g02,0.04367093842984496
+within_subject,Baseline,Ch 6,g03,0.05398997303453657
+within_subject,Baseline,Ch 6,g04,0.09390678193391631
+within_subject,Baseline,Ch 6,g05,0.04299498331102253
+within_subject,Baseline,Ch 6,g06,0.04199103149393077
+within_subject,Baseline,Ch 6,g07,0.06828205910340338
+within_subject,Baseline,Ch 6,g08,0.04813313527663214
+within_subject,Baseline,Ch 6,g09,0.0389247893997345
+within_subject,Baseline,Ch 6,g10,0.03881302149152368
+within_subject,Baseline,Ch 6,g11,0.08412338002057704
+within_subject,Baseline,Ch 6,g12,0.0659495692671877
+within_subject,Baseline,Ch 7,g01,0.1350368678185112
+within_subject,Baseline,Ch 7,g02,0.167160283833262
+within_subject,Baseline,Ch 7,g03,0.14087089619159873
+within_subject,Baseline,Ch 7,g04,0.23200974132749608
+within_subject,Baseline,Ch 7,g05,0.11688286787508156
+within_subject,Baseline,Ch 7,g06,0.16124851539519475
+within_subject,Baseline,Ch 7,g07,0.1323501738858248
+within_subject,Baseline,Ch 7,g08,0.0783861106850254
+within_subject,Baseline,Ch 7,g09,0.08876377144278798
+within_subject,Baseline,Ch 7,g10,0.18095383387315384
+within_subject,Baseline,Ch 7,g11,0.2313976627658776
+within_subject,Baseline,Ch 7,g12,0.13755056637823507
+within_subject,Baseline,Ch 8,g01,0.12381797627701256
+within_subject,Baseline,Ch 8,g02,0.20983687660374695
+within_subject,Baseline,Ch 8,g03,0.11329834372096836
+within_subject,Baseline,Ch 8,g04,0.10846411599113837
+within_subject,Baseline,Ch 8,g05,0.0583808209297399
+within_subject,Baseline,Ch 8,g06,0.09769980616575756
+within_subject,Baseline,Ch 8,g07,0.09325590690497161
+within_subject,Baseline,Ch 8,g08,0.08418045410654088
+within_subject,Baseline,Ch 8,g09,0.1398986422545674
+within_subject,Baseline,Ch 8,g10,0.15581467790893505
+within_subject,Baseline,Ch 8,g11,0.16741028263244653
+within_subject,Baseline,Ch 8,g12,0.14796130037976452
+within_subject,Baseline,Ch 9,g01,0.09457223872522157
+within_subject,Baseline,Ch 9,g02,0.06932224894773864
+within_subject,Baseline,Ch 9,g03,0.13698876481101288
+within_subject,Baseline,Ch 9,g04,0.06720982848750244
+within_subject,Baseline,Ch 9,g05,0.24164353958989832
+within_subject,Baseline,Ch 9,g06,0.04697621026522539
+within_subject,Baseline,Ch 9,g07,0.0690135541022551
+within_subject,Baseline,Ch 9,g08,0.11307245103246678
+within_subject,Baseline,Ch 9,g09,0.057923557593759195
+within_subject,Baseline,Ch 9,g10,0.11694349265168207
+within_subject,Baseline,Ch 9,g11,0.08307294841194364
+within_subject,Baseline,Ch 9,g12,0.05530460520659047
+within_subject,Baseline,Ch 10,g01,0.15777940041736277
+within_subject,Baseline,Ch 10,g02,0.17129748750565602
+within_subject,Baseline,Ch 10,g03,0.11609626399347533
+within_subject,Baseline,Ch 10,g04,0.09507831996210776
+within_subject,Baseline,Ch 10,g05,0.1236650268147836
+within_subject,Baseline,Ch 10,g06,0.31575997736290856
+within_subject,Baseline,Ch 10,g07,0.1675786850681421
+within_subject,Baseline,Ch 10,g08,0.18381957680796807
+within_subject,Baseline,Ch 10,g09,0.10755332384745066
+within_subject,Baseline,Ch 10,g10,0.20229884307997173
+within_subject,Baseline,Ch 10,g11,0.12036651677631348
+within_subject,Baseline,Ch 10,g12,0.11980183954486148
+within_subject,Iteration 31,Ch 1,g01,0.0780052427363982
+within_subject,Iteration 31,Ch 1,g02,0.06018285770885827
+within_subject,Iteration 31,Ch 1,g03,0.1317440459104351
+within_subject,Iteration 31,Ch 1,g04,0.05895255093950147
+within_subject,Iteration 31,Ch 1,g05,0.06058293685904337
+within_subject,Iteration 31,Ch 1,g06,0.04517995536986148
+within_subject,Iteration 31,Ch 1,g07,0.15192053227919763
+within_subject,Iteration 31,Ch 1,g08,0.08567413297698209
+within_subject,Iteration 31,Ch 1,g09,0.13499457640386098
+within_subject,Iteration 31,Ch 1,g10,0.12249945735496633
+within_subject,Iteration 31,Ch 1,g11,0.15568333734186957
+within_subject,Iteration 31,Ch 1,g12,0.14472501076201222
+within_subject,Iteration 31,Ch 2,g01,0.19999969874018297
+within_subject,Iteration 31,Ch 2,g02,0.2003235693814177
+within_subject,Iteration 31,Ch 2,g03,0.12624544352215664
+within_subject,Iteration 31,Ch 2,g04,0.08494068984219448
+within_subject,Iteration 31,Ch 2,g05,0.11596171249092337
+within_subject,Iteration 31,Ch 2,g06,0.09438597387418007
+within_subject,Iteration 31,Ch 2,g07,0.1530431979773343
+within_subject,Iteration 31,Ch 2,g08,0.16591290075144394
+within_subject,Iteration 31,Ch 2,g09,0.1336191112936276
+within_subject,Iteration 31,Ch 2,g10,0.12727247048091997
+within_subject,Iteration 31,Ch 2,g11,0.15770696123219347
+within_subject,Iteration 31,Ch 2,g12,0.15782446249520504
+within_subject,Iteration 31,Ch 3,g01,0.1336633499730665
+within_subject,Iteration 31,Ch 3,g02,0.08988740893619779
+within_subject,Iteration 31,Ch 3,g03,0.1667081578987272
+within_subject,Iteration 31,Ch 3,g04,0.06482452774354927
+within_subject,Iteration 31,Ch 3,g05,0.18318009564492707
+within_subject,Iteration 31,Ch 3,g06,0.06434348866887005
+within_subject,Iteration 31,Ch 3,g07,0.144882490983454
+within_subject,Iteration 31,Ch 3,g08,0.11215904642661582
+within_subject,Iteration 31,Ch 3,g09,0.11619065192795969
+within_subject,Iteration 31,Ch 3,g10,0.11964206891120388
+within_subject,Iteration 31,Ch 3,g11,0.07852200579966576
+within_subject,Iteration 31,Ch 3,g12,0.24232021838537746
+within_subject,Iteration 31,Ch 4,g01,0.12908868780323945
+within_subject,Iteration 31,Ch 4,g02,0.10354393914477947
+within_subject,Iteration 31,Ch 4,g03,0.10254133987114368
+within_subject,Iteration 31,Ch 4,g04,0.05882052264986964
+within_subject,Iteration 31,Ch 4,g05,0.0868810745110223
+within_subject,Iteration 31,Ch 4,g06,0.11519882187613142
+within_subject,Iteration 31,Ch 4,g07,0.12603024562715104
+within_subject,Iteration 31,Ch 4,g08,0.0793651664861578
+within_subject,Iteration 31,Ch 4,g09,0.12279005211354606
+within_subject,Iteration 31,Ch 4,g10,0.10646831410657798
+within_subject,Iteration 31,Ch 4,g11,0.09744830966102445
+within_subject,Iteration 31,Ch 4,g12,0.09315103643795147
+within_subject,Iteration 31,Ch 5,g01,0.08195473589531753
+within_subject,Iteration 31,Ch 5,g02,0.08372574179639196
+within_subject,Iteration 31,Ch 5,g03,0.056981722779940965
+within_subject,Iteration 31,Ch 5,g04,0.10677573891429
+within_subject,Iteration 31,Ch 5,g05,0.05787721107544646
+within_subject,Iteration 31,Ch 5,g06,0.03912541281638535
+within_subject,Iteration 31,Ch 5,g07,0.09988275087294311
+within_subject,Iteration 31,Ch 5,g08,0.06861832233618392
+within_subject,Iteration 31,Ch 5,g09,0.05295281566128192
+within_subject,Iteration 31,Ch 5,g10,0.03852642873925532
+within_subject,Iteration 31,Ch 5,g11,0.05324501711649324
+within_subject,Iteration 31,Ch 5,g12,0.06358791487096634
+within_subject,Iteration 31,Ch 6,g01,0.09504476925299356
+within_subject,Iteration 31,Ch 6,g02,0.09845011320745463
+within_subject,Iteration 31,Ch 6,g03,0.10556817578866555
+within_subject,Iteration 31,Ch 6,g04,0.1612894879410796
+within_subject,Iteration 31,Ch 6,g05,0.08655108279946931
+within_subject,Iteration 31,Ch 6,g06,0.13943463191278738
+within_subject,Iteration 31,Ch 6,g07,0.121512742856316
+within_subject,Iteration 31,Ch 6,g08,0.08960229455996649
+within_subject,Iteration 31,Ch 6,g09,0.06557872453656988
+within_subject,Iteration 31,Ch 6,g10,0.08735192116321878
+within_subject,Iteration 31,Ch 6,g11,0.10389839789327483
+within_subject,Iteration 31,Ch 6,g12,0.10078751710107348
+within_subject,Iteration 31,Ch 7,g01,0.13935059436881944
+within_subject,Iteration 31,Ch 7,g02,0.16281427446338217
+within_subject,Iteration 31,Ch 7,g03,0.14948904004277339
+within_subject,Iteration 31,Ch 7,g04,0.383253478009248
+within_subject,Iteration 31,Ch 7,g05,0.12052418761610299
+within_subject,Iteration 31,Ch 7,g06,0.20713145092436028
+within_subject,Iteration 31,Ch 7,g07,0.17810851792743554
+within_subject,Iteration 31,Ch 7,g08,0.10873505319727911
+within_subject,Iteration 31,Ch 7,g09,0.07763145476081967
+within_subject,Iteration 31,Ch 7,g10,0.18793879972772506
+within_subject,Iteration 31,Ch 7,g11,0.17543507358857083
+within_subject,Iteration 31,Ch 7,g12,0.15073018871934135
+within_subject,Iteration 31,Ch 8,g01,0.12619892087609122
+within_subject,Iteration 31,Ch 8,g02,0.1663546356037922
+within_subject,Iteration 31,Ch 8,g03,0.14174987762826982
+within_subject,Iteration 31,Ch 8,g04,0.12736709176281394
+within_subject,Iteration 31,Ch 8,g05,0.08079182143452997
+within_subject,Iteration 31,Ch 8,g06,0.13800692941807768
+within_subject,Iteration 31,Ch 8,g07,0.10330511047786724
+within_subject,Iteration 31,Ch 8,g08,0.1379079085150171
+within_subject,Iteration 31,Ch 8,g09,0.16246550206403795
+within_subject,Iteration 31,Ch 8,g10,0.18838627910252373
+within_subject,Iteration 31,Ch 8,g11,0.2086325536252961
+within_subject,Iteration 31,Ch 8,g12,0.17374940388426977
+within_subject,Iteration 31,Ch 9,g01,0.09503196415632421
+within_subject,Iteration 31,Ch 9,g02,0.09155605472160422
+within_subject,Iteration 31,Ch 9,g03,0.1314150662668798
+within_subject,Iteration 31,Ch 9,g04,0.05256914318651546
+within_subject,Iteration 31,Ch 9,g05,0.3041430742180894
+within_subject,Iteration 31,Ch 9,g06,0.05006040011406805
+within_subject,Iteration 31,Ch 9,g07,0.0716946749704258
+within_subject,Iteration 31,Ch 9,g08,0.10658019052472581
+within_subject,Iteration 31,Ch 9,g09,0.06889672969337243
+within_subject,Iteration 31,Ch 9,g10,0.10444923971536159
+within_subject,Iteration 31,Ch 9,g11,0.0832705956868928
+within_subject,Iteration 31,Ch 9,g12,0.08140212612582758
+within_subject,Iteration 31,Ch 10,g01,0.1344817459563739
+within_subject,Iteration 31,Ch 10,g02,0.17853683441720608
+within_subject,Iteration 31,Ch 10,g03,0.12617708002373412
+within_subject,Iteration 31,Ch 10,g04,0.06943684963100465
+within_subject,Iteration 31,Ch 10,g05,0.0918193406180384
+within_subject,Iteration 31,Ch 10,g06,0.28031298121303466
+within_subject,Iteration 31,Ch 10,g07,0.14946471104222125
+within_subject,Iteration 31,Ch 10,g08,0.2020969629672601
+within_subject,Iteration 31,Ch 10,g09,0.08687198464628441
+within_subject,Iteration 31,Ch 10,g10,0.18021346271769056
+within_subject,Iteration 31,Ch 10,g11,0.12314988669735283
+within_subject,Iteration 31,Ch 10,g12,0.12204804893159134

@@ -1,0 +1,485 @@
+mode,model,family,subject,drop
+new_subject,Baseline,MAV,S1,0.02518292111667229
+new_subject,Baseline,MAV,S10,0.03880142154409686
+new_subject,Baseline,MAV,S11,0.027359745833603722
+new_subject,Baseline,MAV,S12,-0.0014635446139407797
+new_subject,Baseline,MAV,S13,0.0031117077123481163
+new_subject,Baseline,MAV,S14,0.05806960038754282
+new_subject,Baseline,MAV,S15,0.03819688224698509
+new_subject,Baseline,MAV,S16,-0.005407912013120343
+new_subject,Baseline,MAV,S17,0.01969420851328312
+new_subject,Baseline,MAV,S18,-0.024529749397520145
+new_subject,Baseline,MAV,S19,0.0009049492450974306
+new_subject,Baseline,MAV,S2,0.00623043374124761
+new_subject,Baseline,MAV,S20,0.016413236541583286
+new_subject,Baseline,MAV,S21,0.011803187331147538
+new_subject,Baseline,MAV,S22,0.01399663885356737
+new_subject,Baseline,MAV,S3,0.01799055233038525
+new_subject,Baseline,MAV,S4,0.04149552499039045
+new_subject,Baseline,MAV,S5,0.03177439068044585
+new_subject,Baseline,MAV,S6,0.01764330732296947
+new_subject,Baseline,MAV,S7,0.01924022818728913
+new_subject,Baseline,MAV,S8,0.020883638139448314
+new_subject,Baseline,MAV,S9,0.026191085736275193
+new_subject,Baseline,RMS,S1,0.03259659085681383
+new_subject,Baseline,RMS,S10,0.06058255150472843
+new_subject,Baseline,RMS,S11,0.03211485324173536
+new_subject,Baseline,RMS,S12,0.0035922667136754536
+new_subject,Baseline,RMS,S13,0.011481243084426837
+new_subject,Baseline,RMS,S14,0.0415163897591215
+new_subject,Baseline,RMS,S15,0.034626705197287964
+new_subject,Baseline,RMS,S16,0.014656969423040705
+new_subject,Baseline,RMS,S17,0.020176220026064267
+new_subject,Baseline,RMS,S18,-0.022603305968315668
+new_subject,Baseline,RMS,S19,-0.0042819307677360125
+new_subject,Baseline,RMS,S2,0.007529816098346312
+new_subject,Baseline,RMS,S20,0.0347137736136301
+new_subject,Baseline,RMS,S21,0.02175422291834289
+new_subject,Baseline,RMS,S22,0.024177133822328754
+new_subject,Baseline,RMS,S3,0.023668637481708926
+new_subject,Baseline,RMS,S4,0.047208659439335054
+new_subject,Baseline,RMS,S5,0.02412576023405377
+new_subject,Baseline,RMS,S6,0.020571209401175416
+new_subject,Baseline,RMS,S7,0.015925656232411104
+new_subject,Baseline,RMS,S8,0.027707763287082427
+new_subject,Baseline,RMS,S9,0.02322555362361058
+new_subject,Baseline,WL,S1,0.018156200729555066
+new_subject,Baseline,WL,S10,0.031166676180224423
+new_subject,Baseline,WL,S11,0.01611175745370727
+new_subject,Baseline,WL,S12,0.004817930804318138
+new_subject,Baseline,WL,S13,0.015463899635644393
+new_subject,Baseline,WL,S14,0.04098219275285833
+new_subject,Baseline,WL,S15,0.006790042782328513
+new_subject,Baseline,WL,S16,0.015363736545795342
+new_subject,Baseline,WL,S17,0.015416230475664483
+new_subject,Baseline,WL,S18,0.007532712163039422
+new_subject,Baseline,WL,S19,0.01772472588623711
+new_subject,Baseline,WL,S2,0.007056197451919581
+new_subject,Baseline,WL,S20,0.021726050645603512
+new_subject,Baseline,WL,S21,0.011448886894065627
+new_subject,Baseline,WL,S22,0.016806965693924727
+new_subject,Baseline,WL,S3,0.0021462869353899294
+new_subject,Baseline,WL,S4,0.026356278288630547
+new_subject,Baseline,WL,S5,0.038384934908771054
+new_subject,Baseline,WL,S6,0.019751147670500912
+new_subject,Baseline,WL,S7,0.021802075645012912
+new_subject,Baseline,WL,S8,0.016104591830916132
+new_subject,Baseline,WL,S9,0.012037834760592997
+new_subject,Baseline,VAR,S1,-0.0022992990195772147
+new_subject,Baseline,VAR,S10,0.009525110945558172
+new_subject,Baseline,VAR,S11,0.0032702947535403573
+new_subject,Baseline,VAR,S12,0.0019380616536428346
+new_subject,Baseline,VAR,S13,0.02005893718677348
+new_subject,Baseline,VAR,S14,0.015092277791416383
+new_subject,Baseline,VAR,S15,-0.0005101177585335089
+new_subject,Baseline,VAR,S16,0.0018923213329607724
+new_subject,Baseline,VAR,S17,0.007085716536141466
+new_subject,Baseline,VAR,S18,-0.002214840625428177
+new_subject,Baseline,VAR,S19,0.004095267578166713
+new_subject,Baseline,VAR,S2,0.004213039556566554
+new_subject,Baseline,VAR,S20,0.010093090825505663
+new_subject,Baseline,VAR,S21,0.003329696331192955
+new_subject,Baseline,VAR,S22,0.020410645132714345
+new_subject,Baseline,VAR,S3,0.008437449019991633
+new_subject,Baseline,VAR,S4,0.025507301187401816
+new_subject,Baseline,VAR,S5,0.014969611348948383
+new_subject,Baseline,VAR,S6,0.009186220114489671
+new_subject,Baseline,VAR,S7,0.008797997794603002
+new_subject,Baseline,VAR,S8,0.008783619909620918
+new_subject,Baseline,VAR,S9,0.007724774652827708
+new_subject,Baseline,rFFT centroid,S1,-0.009901771451194677
+new_subject,Baseline,rFFT centroid,S10,-0.001539716109089373
+new_subject,Baseline,rFFT centroid,S11,0.001628248286097737
+new_subject,Baseline,rFFT centroid,S12,-0.001257223123085155
+new_subject,Baseline,rFFT centroid,S13,0.006501691397920321
+new_subject,Baseline,rFFT centroid,S14,0.0009754903186321254
+new_subject,Baseline,rFFT centroid,S15,0.00063184900407622
+new_subject,Baseline,rFFT centroid,S16,-0.003987964280199661
+new_subject,Baseline,rFFT centroid,S17,-0.0022760321159870645
+new_subject,Baseline,rFFT centroid,S18,-0.002799047083690646
+new_subject,Baseline,rFFT centroid,S19,-0.0007474494854684729
+new_subject,Baseline,rFFT centroid,S2,0.0023754252376746096
+new_subject,Baseline,rFFT centroid,S20,-0.001263215606792184
+new_subject,Baseline,rFFT centroid,S21,0.0014152627394666366
+new_subject,Baseline,rFFT centroid,S22,0.004541481183164321
+new_subject,Baseline,rFFT centroid,S3,-0.0034997636569428134
+new_subject,Baseline,rFFT centroid,S4,0.0034208154645770463
+new_subject,Baseline,rFFT centroid,S5,0.0031039881409457384
+new_subject,Baseline,rFFT centroid,S6,-0.0021492932129670295
+new_subject,Baseline,rFFT centroid,S7,-0.0037905933609584017
+new_subject,Baseline,rFFT centroid,S8,-0.003850035915818284
+new_subject,Baseline,rFFT centroid,S9,0.004627292132491717
+new_subject,Iteration 31,MAV,S1,0.029750640584115844
+new_subject,Iteration 31,MAV,S10,0.04246123200801453
+new_subject,Iteration 31,MAV,S11,0.025258581907254506
+new_subject,Iteration 31,MAV,S12,0.02581116643811479
+new_subject,Iteration 31,MAV,S13,-0.014861372563376404
+new_subject,Iteration 31,MAV,S14,0.0438098061005567
+new_subject,Iteration 31,MAV,S15,0.04521650179904956
+new_subject,Iteration 31,MAV,S16,0.02277187318613603
+new_subject,Iteration 31,MAV,S17,0.0016673982888636418
+new_subject,Iteration 31,MAV,S18,-0.009880385608163336
+new_subject,Iteration 31,MAV,S19,0.005691542603944652
+new_subject,Iteration 31,MAV,S2,0.008552100072607538
+new_subject,Iteration 31,MAV,S20,0.03618631890528914
+new_subject,Iteration 31,MAV,S21,-0.012878463987206629
+new_subject,Iteration 31,MAV,S22,0.02720299450662178
+new_subject,Iteration 31,MAV,S3,0.013999263922147556
+new_subject,Iteration 31,MAV,S4,0.043032062072194836
+new_subject,Iteration 31,MAV,S5,0.028293045284832702
+new_subject,Iteration 31,MAV,S6,0.0373145318984597
+new_subject,Iteration 31,MAV,S7,-0.012825337093676047
+new_subject,Iteration 31,MAV,S8,0.04993288193378234
+new_subject,Iteration 31,MAV,S9,0.004432261528266289
+new_subject,Iteration 31,RMS,S1,0.021120937719081374
+new_subject,Iteration 31,RMS,S10,0.04600636396811367
+new_subject,Iteration 31,RMS,S11,0.027340492033030794
+new_subject,Iteration 31,RMS,S12,0.010180943969567166
+new_subject,Iteration 31,RMS,S13,0.0035971631466724108
+new_subject,Iteration 31,RMS,S14,0.05332343651150364
+new_subject,Iteration 31,RMS,S15,0.0385359228770527
+new_subject,Iteration 31,RMS,S16,0.039605900379616914
+new_subject,Iteration 31,RMS,S17,0.05167115170386263
+new_subject,Iteration 31,RMS,S18,0.016541843947858497
+new_subject,Iteration 31,RMS,S19,0.0029624067134919837
+new_subject,Iteration 31,RMS,S2,0.01987257203180977
+new_subject,Iteration 31,RMS,S20,0.03917794307924553
+new_subject,Iteration 31,RMS,S21,0.009582591856541423
+new_subject,Iteration 31,RMS,S22,0.028819063445592364
+new_subject,Iteration 31,RMS,S3,0.03174948502229207
+new_subject,Iteration 31,RMS,S4,0.015316148386215422
+new_subject,Iteration 31,RMS,S5,0.0030703781546273603
+new_subject,Iteration 31,RMS,S6,0.043397557205773075
+new_subject,Iteration 31,RMS,S7,0.0001428993157596888
+new_subject,Iteration 31,RMS,S8,0.030686836336155692
+new_subject,Iteration 31,RMS,S9,0.008200054429441694
+new_subject,Iteration 31,WL,S1,0.068716924867329
+new_subject,Iteration 31,WL,S10,0.06815721269074708
+new_subject,Iteration 31,WL,S11,0.0413048424253061
+new_subject,Iteration 31,WL,S12,0.007268706286003429
+new_subject,Iteration 31,WL,S13,0.04068320757506488
+new_subject,Iteration 31,WL,S14,0.03012038213033232
+new_subject,Iteration 31,WL,S15,0.0859691987849281
+new_subject,Iteration 31,WL,S16,0.06914325801915062
+new_subject,Iteration 31,WL,S17,0.024835633395189054
+new_subject,Iteration 31,WL,S18,0.02750453783451723
+new_subject,Iteration 31,WL,S19,0.030169212908912533
+new_subject,Iteration 31,WL,S2,-0.021381112709009432
+new_subject,Iteration 31,WL,S20,0.057416868307643885
+new_subject,Iteration 31,WL,S21,0.04157032264611795
+new_subject,Iteration 31,WL,S22,0.022075995858598412
+new_subject,Iteration 31,WL,S3,-0.01500458712715369
+new_subject,Iteration 31,WL,S4,0.05825771605195249
+new_subject,Iteration 31,WL,S5,0.033992075239176106
+new_subject,Iteration 31,WL,S6,0.006886024065361966
+new_subject,Iteration 31,WL,S7,-0.0008643568905059434
+new_subject,Iteration 31,WL,S8,0.045790572250725296
+new_subject,Iteration 31,WL,S9,0.017006866043409962
+new_subject,Iteration 31,VAR,S1,0.011452892479606874
+new_subject,Iteration 31,VAR,S10,-0.004632158449363562
+new_subject,Iteration 31,VAR,S11,-0.008221147801554418
+new_subject,Iteration 31,VAR,S12,0.021343643439779143
+new_subject,Iteration 31,VAR,S13,0.017754626924792894
+new_subject,Iteration 31,VAR,S14,0.021640549569124534
+new_subject,Iteration 31,VAR,S15,-0.01397622189672578
+new_subject,Iteration 31,VAR,S16,0.01396042179342625
+new_subject,Iteration 31,VAR,S17,-0.0012588156155222685
+new_subject,Iteration 31,VAR,S18,0.012909620728565404
+new_subject,Iteration 31,VAR,S19,-0.01614718084464849
+new_subject,Iteration 31,VAR,S2,0.0014709525124328576
+new_subject,Iteration 31,VAR,S20,0.022056980576716668
+new_subject,Iteration 31,VAR,S21,-0.016757613504321395
+new_subject,Iteration 31,VAR,S22,0.01143729073297281
+new_subject,Iteration 31,VAR,S3,-0.001279378443396928
+new_subject,Iteration 31,VAR,S4,0.02684640422188998
+new_subject,Iteration 31,VAR,S5,0.023530909813370925
+new_subject,Iteration 31,VAR,S6,-0.00022596482453890454
+new_subject,Iteration 31,VAR,S7,-0.0013249623499646858
+new_subject,Iteration 31,VAR,S8,0.017632832824712914
+new_subject,Iteration 31,VAR,S9,0.0025821986910525424
+new_subject,Iteration 31,rFFT centroid,S1,0.012642807689252966
+new_subject,Iteration 31,rFFT centroid,S10,0.022665976745208937
+new_subject,Iteration 31,rFFT centroid,S11,0.004965302460216527
+new_subject,Iteration 31,rFFT centroid,S12,0.0022124370336310353
+new_subject,Iteration 31,rFFT centroid,S13,-0.0019209646683953734
+new_subject,Iteration 31,rFFT centroid,S14,0.002382472431826007
+new_subject,Iteration 31,rFFT centroid,S15,-0.003004896588329605
+new_subject,Iteration 31,rFFT centroid,S16,0.0027347887999321177
+new_subject,Iteration 31,rFFT centroid,S17,-0.008444091067903716
+new_subject,Iteration 31,rFFT centroid,S18,0.0036538136675067223
+new_subject,Iteration 31,rFFT centroid,S19,0.007648103253038917
+new_subject,Iteration 31,rFFT centroid,S2,0.0033598675903295607
+new_subject,Iteration 31,rFFT centroid,S20,0.005923196427193782
+new_subject,Iteration 31,rFFT centroid,S21,0.009210468974997213
+new_subject,Iteration 31,rFFT centroid,S22,0.011455009523738438
+new_subject,Iteration 31,rFFT centroid,S3,0.009547264202234803
+new_subject,Iteration 31,rFFT centroid,S4,0.012935619755551908
+new_subject,Iteration 31,rFFT centroid,S5,0.001996748548425372
+new_subject,Iteration 31,rFFT centroid,S6,0.00033057929124012214
+new_subject,Iteration 31,rFFT centroid,S7,-0.0005907465550210924
+new_subject,Iteration 31,rFFT centroid,S8,0.006950683308349868
+new_subject,Iteration 31,rFFT centroid,S9,0.0014188809970719733
+new_subject,Iteration 31,relative_MAV,S1,0.012704640679895277
+new_subject,Iteration 31,relative_MAV,S10,0.006159945514481753
+new_subject,Iteration 31,relative_MAV,S11,0.009291962981779506
+new_subject,Iteration 31,relative_MAV,S12,0.009487226455328401
+new_subject,Iteration 31,relative_MAV,S13,0.01928631516695185
+new_subject,Iteration 31,relative_MAV,S14,0.03402362469308854
+new_subject,Iteration 31,relative_MAV,S15,0.028746635965992844
+new_subject,Iteration 31,relative_MAV,S16,0.024186054507530513
+new_subject,Iteration 31,relative_MAV,S17,-0.01244165544555545
+new_subject,Iteration 31,relative_MAV,S18,-0.0011723615155426654
+new_subject,Iteration 31,relative_MAV,S19,0.017779459026126456
+new_subject,Iteration 31,relative_MAV,S2,-0.006283353348142479
+new_subject,Iteration 31,relative_MAV,S20,0.012038124979241041
+new_subject,Iteration 31,relative_MAV,S21,0.01215178492656486
+new_subject,Iteration 31,relative_MAV,S22,0.028691767519653816
+new_subject,Iteration 31,relative_MAV,S3,-0.006200677232093443
+new_subject,Iteration 31,relative_MAV,S4,0.058305107759724056
+new_subject,Iteration 31,relative_MAV,S5,0.020035518679645415
+new_subject,Iteration 31,relative_MAV,S6,0.030871684600272103
+new_subject,Iteration 31,relative_MAV,S7,-0.014982407146762024
+new_subject,Iteration 31,relative_MAV,S8,0.027461725123903286
+new_subject,Iteration 31,relative_MAV,S9,0.020035931110734203
+within_subject,Baseline,MAV,S1,0.04713675875202957
+within_subject,Baseline,MAV,S10,0.07057618791932267
+within_subject,Baseline,MAV,S11,0.11464199392468473
+within_subject,Baseline,MAV,S12,0.18759755143179038
+within_subject,Baseline,MAV,S13,0.07607881230098386
+within_subject,Baseline,MAV,S14,0.13947704621338528
+within_subject,Baseline,MAV,S15,0.10807537891689727
+within_subject,Baseline,MAV,S16,0.07799765241991086
+within_subject,Baseline,MAV,S17,0.06495043586003495
+within_subject,Baseline,MAV,S18,0.08181941670639366
+within_subject,Baseline,MAV,S19,0.08670632335982169
+within_subject,Baseline,MAV,S2,0.11888577185251648
+within_subject,Baseline,MAV,S20,0.08486682102555203
+within_subject,Baseline,MAV,S21,0.09260810760370393
+within_subject,Baseline,MAV,S22,0.1521256823627685
+within_subject,Baseline,MAV,S3,0.06651849777074352
+within_subject,Baseline,MAV,S4,0.0633278924636057
+within_subject,Baseline,MAV,S5,0.08422019088034723
+within_subject,Baseline,MAV,S6,0.08155429246576222
+within_subject,Baseline,MAV,S7,0.14273747178552354
+within_subject,Baseline,MAV,S8,0.04574833885786852
+within_subject,Baseline,MAV,S9,0.08556747297304419
+within_subject,Baseline,RMS,S1,0.056053917987729775
+within_subject,Baseline,RMS,S10,0.10872790734173743
+within_subject,Baseline,RMS,S11,0.15007002028416525
+within_subject,Baseline,RMS,S12,0.21195782225767304
+within_subject,Baseline,RMS,S13,0.11236333112616141
+within_subject,Baseline,RMS,S14,0.15692082014399641
+within_subject,Baseline,RMS,S15,0.16004897344459346
+within_subject,Baseline,RMS,S16,0.09144571237233834
+within_subject,Baseline,RMS,S17,0.08795151053072865
+within_subject,Baseline,RMS,S18,0.09401427485908236
+within_subject,Baseline,RMS,S19,0.13111726514731536
+within_subject,Baseline,RMS,S2,0.12087509943777408
+within_subject,Baseline,RMS,S20,0.11586820388134111
+within_subject,Baseline,RMS,S21,0.12382932286399966
+within_subject,Baseline,RMS,S22,0.19785158938196623
+within_subject,Baseline,RMS,S3,0.08600256869994678
+within_subject,Baseline,RMS,S4,0.07660919441745377
+within_subject,Baseline,RMS,S5,0.09214225593902396
+within_subject,Baseline,RMS,S6,0.12959865633879988
+within_subject,Baseline,RMS,S7,0.17425018154240013
+within_subject,Baseline,RMS,S8,0.0587415289990855
+within_subject,Baseline,RMS,S9,0.0943670820466735
+within_subject,Baseline,WL,S1,0.07681221853156484
+within_subject,Baseline,WL,S10,0.057079743344213285
+within_subject,Baseline,WL,S11,0.02720304811786582
+within_subject,Baseline,WL,S12,0.02059804739294328
+within_subject,Baseline,WL,S13,0.05092792875993046
+within_subject,Baseline,WL,S14,0.07562948191933934
+within_subject,Baseline,WL,S15,0.08788498324956111
+within_subject,Baseline,WL,S16,0.07284202237718085
+within_subject,Baseline,WL,S17,0.10009332610649324
+within_subject,Baseline,WL,S18,0.07086569512558238
+within_subject,Baseline,WL,S19,0.05138663026380349
+within_subject,Baseline,WL,S2,0.05227535147655823
+within_subject,Baseline,WL,S20,0.06473133264140714
+within_subject,Baseline,WL,S21,0.06224628761481762
+within_subject,Baseline,WL,S22,0.04831402668715198
+within_subject,Baseline,WL,S3,0.11997872748187188
+within_subject,Baseline,WL,S4,0.052578791741575426
+within_subject,Baseline,WL,S5,0.07063171007723745
+within_subject,Baseline,WL,S6,0.06358765416593797
+within_subject,Baseline,WL,S7,0.08701447833845784
+within_subject,Baseline,WL,S8,0.09498413563812658
+within_subject,Baseline,WL,S9,0.04536024128503916
+within_subject,Baseline,VAR,S1,0.02827305722773421
+within_subject,Baseline,VAR,S10,0.008180668319203388
+within_subject,Baseline,VAR,S11,0.005489725475500677
+within_subject,Baseline,VAR,S12,0.006313381961829252
+within_subject,Baseline,VAR,S13,0.007978319073497145
+within_subject,Baseline,VAR,S14,0.031057561611796552
+within_subject,Baseline,VAR,S15,0.009865529503821838
+within_subject,Baseline,VAR,S16,0.008542862602269144
+within_subject,Baseline,VAR,S17,0.028736692879228348
+within_subject,Baseline,VAR,S18,0.013073274824235592
+within_subject,Baseline,VAR,S19,0.018841271586415798
+within_subject,Baseline,VAR,S2,0.013535130166546838
+within_subject,Baseline,VAR,S20,0.023384760356079577
+within_subject,Baseline,VAR,S21,0.00776787652239271
+within_subject,Baseline,VAR,S22,0.013256570601871945
+within_subject,Baseline,VAR,S3,0.02591829943576081
+within_subject,Baseline,VAR,S4,0.015210912993030309
+within_subject,Baseline,VAR,S5,0.011235595192021405
+within_subject,Baseline,VAR,S6,0.01725404339705594
+within_subject,Baseline,VAR,S7,0.01129551119395896
+within_subject,Baseline,VAR,S8,0.009634857718931281
+within_subject,Baseline,VAR,S9,0.00038520508379250956
+within_subject,Baseline,rFFT centroid,S1,0.009370778799368576
+within_subject,Baseline,rFFT centroid,S10,0.0011157218613723208
+within_subject,Baseline,rFFT centroid,S11,0.0023613907565398495
+within_subject,Baseline,rFFT centroid,S12,-0.00026314004550239317
+within_subject,Baseline,rFFT centroid,S13,0.0024074650220983576
+within_subject,Baseline,rFFT centroid,S14,0.003727342903899903
+within_subject,Baseline,rFFT centroid,S15,0.0007831349406988893
+within_subject,Baseline,rFFT centroid,S16,0.0009539004002903454
+within_subject,Baseline,rFFT centroid,S17,-0.00010737422161810617
+within_subject,Baseline,rFFT centroid,S18,-0.0010286423493046277
+within_subject,Baseline,rFFT centroid,S19,-0.00021201009804505677
+within_subject,Baseline,rFFT centroid,S2,0.003599985805470459
+within_subject,Baseline,rFFT centroid,S20,-0.00026708377795370275
+within_subject,Baseline,rFFT centroid,S21,0.002495525245710802
+within_subject,Baseline,rFFT centroid,S22,-0.0025893707097936294
+within_subject,Baseline,rFFT centroid,S3,0.00628418950740058
+within_subject,Baseline,rFFT centroid,S4,-0.0019268636930488043
+within_subject,Baseline,rFFT centroid,S5,-0.0009068680569215282
+within_subject,Baseline,rFFT centroid,S6,-0.002090222544392506
+within_subject,Baseline,rFFT centroid,S7,0.004340035635898983
+within_subject,Baseline,rFFT centroid,S8,-0.0005091721984821588
+within_subject,Baseline,rFFT centroid,S9,0.0015108806559069876
+within_subject,Iteration 31,MAV,S1,0.116693160834199
+within_subject,Iteration 31,MAV,S10,0.12332857803147353
+within_subject,Iteration 31,MAV,S11,0.20966896156498738
+within_subject,Iteration 31,MAV,S12,0.3058954175965963
+within_subject,Iteration 31,MAV,S13,0.17794863805454078
+within_subject,Iteration 31,MAV,S14,0.13910670984887208
+within_subject,Iteration 31,MAV,S15,0.1543117832246452
+within_subject,Iteration 31,MAV,S16,0.15953759169004086
+within_subject,Iteration 31,MAV,S17,0.10800710703641896
+within_subject,Iteration 31,MAV,S18,0.12627784751474022
+within_subject,Iteration 31,MAV,S19,0.15487919569752362
+within_subject,Iteration 31,MAV,S2,0.17506514246283167
+within_subject,Iteration 31,MAV,S20,0.12053738678006831
+within_subject,Iteration 31,MAV,S21,0.16998207133361243
+within_subject,Iteration 31,MAV,S22,0.17652713994496513
+within_subject,Iteration 31,MAV,S3,0.09628114966033074
+within_subject,Iteration 31,MAV,S4,0.11507319041582471
+within_subject,Iteration 31,MAV,S5,0.1274208899001308
+within_subject,Iteration 31,MAV,S6,0.1528714980278583
+within_subject,Iteration 31,MAV,S7,0.2302319211095102
+within_subject,Iteration 31,MAV,S8,0.09635234862967075
+within_subject,Iteration 31,MAV,S9,0.1424094814657589
+within_subject,Iteration 31,RMS,S1,0.05659918139532061
+within_subject,Iteration 31,RMS,S10,0.06270828922912974
+within_subject,Iteration 31,RMS,S11,0.0902290623833119
+within_subject,Iteration 31,RMS,S12,0.12398722876099262
+within_subject,Iteration 31,RMS,S13,0.09644452804368975
+within_subject,Iteration 31,RMS,S14,0.06912037782793452
+within_subject,Iteration 31,RMS,S15,0.10062029567444002
+within_subject,Iteration 31,RMS,S16,0.10353430968893144
+within_subject,Iteration 31,RMS,S17,0.07532138928369747
+within_subject,Iteration 31,RMS,S18,0.06100487028669795
+within_subject,Iteration 31,RMS,S19,0.06297769639409534
+within_subject,Iteration 31,RMS,S2,0.08625154073113646
+within_subject,Iteration 31,RMS,S20,0.08555160580742864
+within_subject,Iteration 31,RMS,S21,0.07231720070292169
+within_subject,Iteration 31,RMS,S22,0.08640028702710918
+within_subject,Iteration 31,RMS,S3,0.03206873820061462
+within_subject,Iteration 31,RMS,S4,0.0761005097195276
+within_subject,Iteration 31,RMS,S5,0.03633142152804839
+within_subject,Iteration 31,RMS,S6,0.07874894054935162
+within_subject,Iteration 31,RMS,S7,0.10242243433926705
+within_subject,Iteration 31,RMS,S8,0.06972520685274408
+within_subject,Iteration 31,RMS,S9,0.05299824595503869
+within_subject,Iteration 31,WL,S1,0.27092733950958875
+within_subject,Iteration 31,WL,S10,0.19102060449973138
+within_subject,Iteration 31,WL,S11,0.1188773095894879
+within_subject,Iteration 31,WL,S12,0.08652807511614961
+within_subject,Iteration 31,WL,S13,0.1284148048601699
+within_subject,Iteration 31,WL,S14,0.12689519224284648
+within_subject,Iteration 31,WL,S15,0.10342693383434665
+within_subject,Iteration 31,WL,S16,0.20924837776709704
+within_subject,Iteration 31,WL,S17,0.19110440246587568
+within_subject,Iteration 31,WL,S18,0.1768176971169857
+within_subject,Iteration 31,WL,S19,0.0947477667939191
+within_subject,Iteration 31,WL,S2,0.11905451487894947
+within_subject,Iteration 31,WL,S20,0.10384726383781458
+within_subject,Iteration 31,WL,S21,0.16324229344591426
+within_subject,Iteration 31,WL,S22,0.19139029705968177
+within_subject,Iteration 31,WL,S3,0.26324881908115033
+within_subject,Iteration 31,WL,S4,0.16191839740810024
+within_subject,Iteration 31,WL,S5,0.18011253300033359
+within_subject,Iteration 31,WL,S6,0.13698123160503642
+within_subject,Iteration 31,WL,S7,0.18778455843139105
+within_subject,Iteration 31,WL,S8,0.18873675816630417
+within_subject,Iteration 31,WL,S9,0.20809366304703728
+within_subject,Iteration 31,VAR,S1,0.03185267166018065
+within_subject,Iteration 31,VAR,S10,0.03101007826303352
+within_subject,Iteration 31,VAR,S11,0.023725149474436973
+within_subject,Iteration 31,VAR,S12,0.019813271770870222
+within_subject,Iteration 31,VAR,S13,0.018258837724390593
+within_subject,Iteration 31,VAR,S14,0.0391485393773077
+within_subject,Iteration 31,VAR,S15,0.017486329141058077
+within_subject,Iteration 31,VAR,S16,0.020568825277365848
+within_subject,Iteration 31,VAR,S17,0.030982997320226913
+within_subject,Iteration 31,VAR,S18,0.025111222165832392
+within_subject,Iteration 31,VAR,S19,0.024391520417703205
+within_subject,Iteration 31,VAR,S2,0.025200428766685417
+within_subject,Iteration 31,VAR,S20,0.02560130006887033
+within_subject,Iteration 31,VAR,S21,0.0287671641510809
+within_subject,Iteration 31,VAR,S22,0.021054816824876716
+within_subject,Iteration 31,VAR,S3,0.040721921307372656
+within_subject,Iteration 31,VAR,S4,0.021103349736971328
+within_subject,Iteration 31,VAR,S5,0.0234031929301608
+within_subject,Iteration 31,VAR,S6,0.025500212019832953
+within_subject,Iteration 31,VAR,S7,0.017762191551112323
+within_subject,Iteration 31,VAR,S8,0.019327798500827182
+within_subject,Iteration 31,VAR,S9,0.0164926911090502
+within_subject,Iteration 31,rFFT centroid,S1,0.019651276353873537
+within_subject,Iteration 31,rFFT centroid,S10,0.0056849163605083115
+within_subject,Iteration 31,rFFT centroid,S11,0.01046679252648075
+within_subject,Iteration 31,rFFT centroid,S12,0.011850773022374805
+within_subject,Iteration 31,rFFT centroid,S13,0.022478478515020644
+within_subject,Iteration 31,rFFT centroid,S14,0.010571833555846233
+within_subject,Iteration 31,rFFT centroid,S15,0.0017620515601786864
+within_subject,Iteration 31,rFFT centroid,S16,0.027589028948843703
+within_subject,Iteration 31,rFFT centroid,S17,0.018835630928237552
+within_subject,Iteration 31,rFFT centroid,S18,0.02352886798758569
+within_subject,Iteration 31,rFFT centroid,S19,0.03426476639022732
+within_subject,Iteration 31,rFFT centroid,S2,0.01819501228866353
+within_subject,Iteration 31,rFFT centroid,S20,0.0033215972419669746
+within_subject,Iteration 31,rFFT centroid,S21,0.007187562466289081
+within_subject,Iteration 31,rFFT centroid,S22,0.013717679470896712
+within_subject,Iteration 31,rFFT centroid,S3,0.02985040068340979
+within_subject,Iteration 31,rFFT centroid,S4,0.01560749242234479
+within_subject,Iteration 31,rFFT centroid,S5,0.003436009763766642
+within_subject,Iteration 31,rFFT centroid,S6,0.007999557339404051
+within_subject,Iteration 31,rFFT centroid,S7,0.01419719301887401
+within_subject,Iteration 31,rFFT centroid,S8,0.01853009354401373
+within_subject,Iteration 31,rFFT centroid,S9,0.04125931501495369
+within_subject,Iteration 31,relative_MAV,S1,0.050707382929986146
+within_subject,Iteration 31,relative_MAV,S10,0.042376887493195604
+within_subject,Iteration 31,relative_MAV,S11,0.04719008532830323
+within_subject,Iteration 31,relative_MAV,S12,0.06022361480794861
+within_subject,Iteration 31,relative_MAV,S13,0.023041211869542295
+within_subject,Iteration 31,relative_MAV,S14,0.07020239918088682
+within_subject,Iteration 31,relative_MAV,S15,0.030675409145125194
+within_subject,Iteration 31,relative_MAV,S16,0.03166730626211004
+within_subject,Iteration 31,relative_MAV,S17,0.04270591863738397
+within_subject,Iteration 31,relative_MAV,S18,0.05542339801245658
+within_subject,Iteration 31,relative_MAV,S19,0.04250864090332188
+within_subject,Iteration 31,relative_MAV,S2,0.04824573784345032
+within_subject,Iteration 31,relative_MAV,S20,0.03252478599746056
+within_subject,Iteration 31,relative_MAV,S21,0.051968242391827436
+within_subject,Iteration 31,relative_MAV,S22,0.037144678297998314
+within_subject,Iteration 31,relative_MAV,S3,0.06612953069332894
+within_subject,Iteration 31,relative_MAV,S4,0.024804390027513407
+within_subject,Iteration 31,relative_MAV,S5,0.06506858564721663
+within_subject,Iteration 31,relative_MAV,S6,0.02739115462006277
+within_subject,Iteration 31,relative_MAV,S7,0.03373845457681387
+within_subject,Iteration 31,relative_MAV,S8,0.03524178267410372
+within_subject,Iteration 31,relative_MAV,S9,0.04830635161274188

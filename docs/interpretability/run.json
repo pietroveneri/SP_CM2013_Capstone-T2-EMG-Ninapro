@@ -1,0 +1,50 @@
+{
+  "git_head": "9eb2318a17c2f09ce15b43deeae5254c5566942f",
+  "folds_sha256": "e77026ae3d3603aa3cc73010eb6eddfc1af286c14f3def778c435fea8c32349c",
+  "permutation_seed": 0,
+  "repeats": 3,
+  "windows_per_mode": 60182,
+  "tracks": [
+    {
+      "model": "ClassifierTrack",
+      "features": "baseline",
+      "config": {
+        "seed": 0,
+        "select": "none",
+        "cv_max_splits": 5,
+        "loso_max_groups": 12,
+        "imbalance": "balanced"
+      }
+    },
+    {
+      "model": "ClassifierTrack",
+      "features": "time_40",
+      "config": {
+        "seed": 0,
+        "select": "none",
+        "cv_max_splits": 5,
+        "loso_max_groups": 12,
+        "imbalance": "balanced"
+      }
+    },
+    {
+      "model": "LDATrack",
+      "features": "baseline",
+      "config": {
+        "seed": 0,
+        "select": "none",
+        "cv_max_splits": 5,
+        "loso_max_groups": 12,
+        "imbalance": "none"
+      }
+    }
+  ],
+  "baseline_refit_disagreements_with_archive": {
+    "new_subject": 0,
+    "within_subject": 0
+  },
+  "python": "3.12.14",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2"
+}
