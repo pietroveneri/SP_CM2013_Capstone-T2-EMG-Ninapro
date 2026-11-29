@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[2] / "outputs" / "interpretability"
-MODELS = ("Baseline", "Iteration 31")
+MODEL_LABELS = {"Baseline": "Baseline", "Iteration 31": "Final model"}
 MODES = {"within_subject": "Within-subject", "new_subject": "New-subject"}
 COLORS = ("#336484", "#b54a22")
 MARKERS = ("o", "D")
@@ -19,7 +19,7 @@ plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 8.5, "axes.titlesize": 9.5,
     "axes.titleweight": "bold", "axes.labelsize": 8.5, "axes.spines.top": False,
     "axes.spines.right": False, "axes.edgecolor": "#64717a", "axes.linewidth": 0.6,
-    "xtick.labelsize": 8, "ytick.labelsize": 8, "pdf.fonttype": 42, "savefig.dpi": 360,
+    "xtick.labelsize": 8, "ytick.labelsize": 8, "savefig.dpi": 360,
 })
 
 
@@ -31,20 +31,18 @@ def output_directory(description):
 
 
 def save(fig, output, name):
-    for extension in ("pdf", "png"):
-        fig.savefig(output / f"{name}.{extension}", facecolor="white")
+    fig.savefig(output / f"{name}.png", facecolor="white")
     plt.close(fig)
 
 
-def matrix_panels(height):
-    return plt.subplots(2, 2, figsize=(WIDTH, height), layout="constrained")
-
-
-def matrix_axes(ax, row, col, xlabels, xlabel):
+def matrix_figure(model, mode, xlabels, xlabel):
+    fig, ax = plt.subplots(figsize=(WIDTH, 4.45), layout="constrained")
     ax.set_xticks(np.arange(len(xlabels)), labels=xlabels)
-    ax.set_yticks(np.arange(12), labels=GESTURES)
+    ax.set_yticks(np.arange(len(GESTURES)), labels=GESTURES)
     ax.set_xlabel(xlabel)
+    ax.set_ylabel("True gesture")
     ax.tick_params(length=0, pad=2, labelsize=7.5)
-    ax.set_title(f"{MODELS[col]} · {list(MODES.values())[row]}")
+    ax.set_title(f"{model} · {mode}")
     for spine in ax.spines.values():
         spine.set_visible(False)
+    return fig, ax

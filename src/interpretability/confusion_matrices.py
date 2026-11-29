@@ -2,18 +2,17 @@
 import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix
-from figure_style import GESTURES, MODELS, MODES, matrix_axes, matrix_panels, output_directory, save
+from figure_style import GESTURES, MODEL_LABELS, MODES, matrix_figure, output_directory, save
 
 
 def plot(output):
-    fig, axes = matrix_panels(6.25)
     table = []
-    for row, mode in enumerate(MODES):
+    for mode, title in MODES.items():
         data = pd.read_csv(output / f"{mode}_oof.csv.gz")
-        for col, model in enumerate(MODELS):
-            counts = confusion_matrix(data.gesture, data[model], labels=GESTURES)
+        for key, model in MODEL_LABELS.items():
+            counts = confusion_matrix(data.gesture, data[key], labels=GESTURES)
             percentages = 100 * counts / counts.sum(axis=1, keepdims=True)
-            ax = axes[row, col]
+            fig, ax = matrix_figure(model, title, range(1, 13), "Predicted gesture (g01–g12)")
             image = ax.imshow(percentages, vmin=0, vmax=100, cmap="Blues", interpolation="nearest")
             for (i, j), value in np.ndenumerate(percentages):
                 table.append((mode, model, GESTURES[i], GESTURES[j], counts[i, j], value))
@@ -21,13 +20,11 @@ def plot(output):
                     text = "<1" if value < 1 else f"{value:.0f}"
                     ax.text(j, i, text, ha="center", va="center", fontsize=7,
                             color="white" if value >= 55 else "#17252e")
-            matrix_axes(ax, row, col, range(1, 13), "Predicted gesture (g01–g12)")
-            ax.set_ylabel("True gesture")
-    bar = fig.colorbar(image, ax=axes, orientation="horizontal", shrink=.88, aspect=42, pad=.04)
-    bar.set_label("Share of windows for each true gesture (%)")
+            bar = fig.colorbar(image, ax=ax, orientation="horizontal", shrink=.88, aspect=42, pad=.04)
+            bar.set_label("Share of windows for each true gesture (%)")
+            save(fig, output, f"confusion_matrix_{model.lower().replace(' ', '_')}_{mode}")
     pd.DataFrame(table, columns=["mode", "model", "true", "predicted", "count", "row_percent"]).to_csv(
         output / "confusion_matrices.csv", index=False)
-    save(fig, output, "confusion_matrices")
 
 
 if __name__ == "__main__":
