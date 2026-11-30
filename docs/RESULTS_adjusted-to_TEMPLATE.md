@@ -145,7 +145,7 @@ The preprocessing stages in historical iterations 3–5 must also be distinguish
 | 8–10 | Thomas | Feature extraction and feature-set comparisons | Full team |
 | 11–26 | Pietro | Classifier comparisons and fixed ensemble work | Full team |
 | 27–29 | Thomas | Implemented and evaluated the feature-based MLP | Full team |
-| 30 | Not separately recorded in the repository result log | Random Forest median/Savitzky-Golay preprocessing run; verify individual ownership before submission | Full team |
+| 30 | Hannah | Random Forest median/Savitzky-Golay preprocessing run | Full team |
 | 31 | Hannah | Committed the median/Savitzky-Golay ensemble runner | Full team |
 
 ## Final numbers
