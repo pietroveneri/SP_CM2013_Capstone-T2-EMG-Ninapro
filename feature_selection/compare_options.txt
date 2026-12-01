@@ -1,0 +1,26 @@
+Filter02
+
+within_subject:
+  Pooled macro-F1: 0.7749
+  Cohen's kappa:   0.7550
+  Subject spread:  mean macro_f1 0.777 (sd 0.051, range 0.686-0.869 across 22 subjects)
+new_subject:
+  Pooled macro-F1: 0.2522
+  Cohen's kappa:   0.1900
+  Subject spread:  mean macro_f1 0.247 (sd 0.067, range 0.057-0.375 across 22 subjects)
+  
+Filter03
+
+within_subject:
+  Pooled macro-F1: 0.7674
+  Cohen's kappa:   0.7470
+  Subject spread:  mean macro_f1 0.770 (sd 0.051, range 0.675-0.867 across 22 subjects)
+new_subject:
+  Pooled macro-F1: 0.2532
+  Cohen's kappa:   0.1910
+  Subject spread:  mean macro_f1 0.248 (sd 0.064, range 0.061-0.383 across 22 subjects)
+
+
+Difference in pooled macro-F1: option 02 minus 03
+  within_subject: +0.0075
+  new_subject: -0.0009
