@@ -110,4 +110,4 @@ if __name__ == "__main__":
         print("    spread:", rep["summary"])
 
 
-# This saved option can be run independently with `python src/filter_option04.py`.
+# This saved option can be run independently with `python src/filters/filter_option04.py`.
