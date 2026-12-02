@@ -1,0 +1,17 @@
+{
+  "pipeline": 31,
+  "status": "passed",
+  "setting": "New-subject \u00b7 No calibration",
+  "development_fold": 0,
+  "training_subject_count": 18,
+  "training_windows": 48919,
+  "test_windows_by_subject": {
+    "S15": 2632,
+    "S18": 2819,
+    "S5": 3519,
+    "S8": 2293
+  },
+  "test_windows": 11263,
+  "predictions_matching_archive": 11263,
+  "fold_macro_f1": 0.23292483883719503
+}
