@@ -105,7 +105,7 @@ The replacement archive preserves the execution record and the checks on the cha
   - New-subject · No calibration, with subjects held out, pooled macro-F1 was 0.330 and pooled κ was 0.271. Mean subject macro-F1 was 0.299 ± 0.112 (sample SD).
 
 The earlier run on `b5f57e2` returned the same results in both modes.
-
+Pipeline #31 CSV verification (`3939fe6`): ```python src/smoke_pipeline_31.py --all-folds``` matched all 60,182 CSV labels to the archived predictions across the five S1–S22 new-subject folds.
 ## ⚠️ Before you fill in many rows — the garden of forking paths
 
 | approach | what you do | what it costs |
