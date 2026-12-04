@@ -130,24 +130,24 @@ The smoothed ensemble gained about 0.002 in mean NS subject macro-F1 over the un
 
 | Iteration | Who | Modules / tasks owned | Reviewed by |
 |---|---|---|---|
-| 1a (#1) | Pietro | Ran the supplied baseline and recorded the historical results. | Unrecorded |
+| 1a (#1) | Pietro | Ran the supplied baseline and recorded the historical results. | Full team |
 | 1b (#2) · Revision 1 | Pietro | Reran RF-50 on S1–S22, checked hold-out guards and prediction artifacts, and documented the corrected baseline. | Full team |
 | 2a (#3) | Hannah | Evaluated per-subject z-score without filtering. | Full team |
 | 2b (#4) | Hannah | Evaluated guarded peak scaling. | Full team |
 | 2c (#5) | Hannah | Evaluated median and Savitzky–Golay smoothing with z-score. | Full team |
-| 2R · Revision 2 | Pietro | Corrected the WS normalization fit and archived the two training-repetition-only results. | Unrecorded |
+| 2R · Revision 2 | Pietro | Corrected the WS normalization fit and archived the two training-repetition-only results. | Full team |
 | 3a (#6) | Pietro | Tested the baseline without RMS. | Full team |
 | 3b (#7) | Pietro | Tested the baseline without the frequency centroid. | Full team |
 | 4a (#8) | Thomas | Compared the 60-feature input without RMS against RF-70. | Full team |
 | 4b (#9) | Thomas | Compared the 40 time-domain features against RF-70. | Full team |
 | 4c (#10) | Thomas | Compared the 20 amplitude features against RF-70. | Full team |
-| 4a–4c (#8–10) | Pietro | Corrected the order of the feature names to match the values emitted by the shared extractor (`b23e079`). | Unrecorded |
+| 4a–4c (#8–10) | Pietro | Corrected the order of the feature names to match the values emitted by the shared extractor (`b23e079`). | Full team |
 | 5a–5o (#11–25) | Pietro | Compared all 15 classical alternatives with RF-50 in both modes. | Full team |
 | 6a (#26) | Pietro | Built and evaluated the fixed 50/50 RF-40 + LDA-50 ensemble against the strongest component in each mode. | Full team |
 | 7a (#27) | Thomas | Implemented and evaluated MLP-60, using RF-60 as the matched NS reference. | Full team |
 | 8a (#28) | Thomas | Evaluated MLP-40 against MLP-60. | Full team |
 | 8b (#29) | Thomas | Evaluated MLP-20 against MLP-60, completing the input comparison. | Full team |
-| 8R · Revision 3 | Pietro | Audited the original MLP splits and corrected the runner to read the archived folds in both modes. | Unrecorded |
+| 8R · Revision 3 | Pietro | Audited the original MLP splits and corrected the runner to read the archived folds in both modes. | Full team |
 | 9a (#30) | Hannah | Evaluated smoothed RF-40 against the unfiltered RF-40 component. | Full team |
 | 10a (#31) | Hannah | Implemented the smoothed ensemble runner and recorded the comparison with 6a. The team decided to retain smoothing. | Full team |
 
