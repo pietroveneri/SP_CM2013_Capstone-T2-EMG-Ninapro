@@ -154,16 +154,17 @@ The smoothed ensemble gained about 0.002 in mean NS subject macro-F1 over the un
 ## Final numbers (fill in once, at the end)
 
 All ± values below are means with sample SD. Subject and fold summaries give equal weight to each subject or fold, respectively. Per-gesture recall pools out-of-fold predictions across windows.
+## Final numbers (fill in once, at the end)
 
 | | Value | Under what split |
 |---|---|---|
-| Primary metric, development (mean + spread) | **Pipeline 10a (#31), macro-F1.** NS · No calibration **0.193 ± 0.059** across subjects and **0.213 ± 0.018** across folds. WS **0.762 ± 0.041** across subjects and **0.761 ± 0.059** across folds. | S1–S22 in both modes. NS uses five subject folds. WS uses 110 repetition folds (five per subject). [NS predictions](interpretability/new_subject_oof.csv.gz) · [WS predictions](interpretability/within_subject_oof.csv.gz) |
-| Secondary metrics (macro-F1 / balanced accuracy / per-class recall) | **Pipeline 10a (#31).** NS · No calibration balanced accuracy 0.229 ± 0.060, accuracy 0.225 ± 0.059, Cohen's κ 0.155 ± 0.064. WS balanced accuracy 0.755 ± 0.042, accuracy 0.759 ± 0.043, κ 0.736 ± 0.047. Pooled gesture recall ranged from 0.088 (g12) to 0.485 (g02) in NS and from 0.660 (g09) to 0.825 (g02) in WS. | Subject means and SDs use all 22 development subjects. Each gesture recall uses all out-of-fold windows of that true gesture among the 60,182 windows per mode. |
-| Held-out set — **scored once, never tuned against** | At `b5045d2` the expected-score registration is a draft and there is no official hold-out score. **0.213 ± 0.018** is the development estimate in the form required for future registration. [Expected-score draft](../EXPECTED_SCORE.md) | Estimate across the five S1–S22 NS · No calibration folds. S23–S27 remain reserved for final NS inference after model freeze and registration. |
-| Supplied baseline, same harness | **Corrected RF-50 (1b), macro-F1.** NS · No calibration 0.177 ± 0.055 across subjects and 0.190 ± 0.016 across folds. WS 0.794 ± 0.048 across subjects and 0.793 ± 0.068 across folds. | Same 22 development subjects, five NS folds and 110 WS folds as 10a. [Baseline summary](Baseline/baseline_20261022_holdout_separated/summary.json) |
-| Yardstick from the dataset card (human ceiling / benchmark / chance) | The card cites published WS accuracy of approximately 0.75–0.90. Pipeline 10a's WS accuracy of **0.759 ± 0.043** falls within that range. The card gives no strong cross-subject ceiling. [Dataset card](emg_ninapro_card.md) | 10a uses mean accuracy across 22 subjects with held-out repetitions. Published WS protocols may differ. |
-| **Configurations compared** before settling (a number) | **28** distinct development configurations in the original numbered iterations, reference included. **At least 41** including the supporting archives. The 13 additional configurations are listed below. | S1–S22 development only. Folds, modes, replays and smoke tests add no configurations. The historical all-27 baseline is excluded. |
-| How option comparison was kept separate from final reporting | The team fixed the 15 grid alternatives before seeing their results. Option selection and the development estimates reused the development folds, so selection can influence the reported means. The frozen pipeline's final evaluation on S23–S27 is pending. | S1–S22 for development. S23–S27 had already appeared in the historical baseline before designation as the hold-out. |
+| Primary metric, development (mean + spread) |  |  |
+| Secondary metrics (macro-F1 / balanced accuracy / per-class recall) |  |  |
+| Held-out set — **scored once, never tuned against** |  |  |
+| Supplied baseline, same harness |  |  |
+| Yardstick from the dataset card (human ceiling / benchmark / chance) |  |  |
+| **Configurations compared** before settling (a number) |  | on DEV folds / on the evaluation folds — say which |
+| How option comparison was kept separate from final reporting |  | *e.g.* "separate DEV groups" / "budget of 6, fixed in advance" |
 
 The supporting archives document the following 13 additional configurations.
 
