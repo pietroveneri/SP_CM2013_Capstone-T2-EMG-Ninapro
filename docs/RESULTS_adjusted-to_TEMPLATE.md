@@ -1,63 +1,60 @@
 # Results log — `EMG NinaPro`, `T2`
 
-**Track:** `emg_ninapro` ·
-**Split unit:** subject for new-subject evaluation; repetition within subject for within-subject evaluation ·
-**Primary metric:** macro-F1 ·
-**Evaluation modes:** within-subject + new-subject
+**Track:** `emg_ninapro` · **Split unit:** subject for new-subject evaluation, repetition within subject for within-subject evaluation · **Primary metric:** macro-F1 · **Evaluation modes:** new-subject and within-subject
 
 ## Hold-out protocol
 
-The replacement development protocol uses **S1–S22**. Subjects **S23–S27** remain reserved for final new-subject evaluation and have not been scored as part of the development iterations. The earlier all-27-subject baseline included the subjects that later became the hold-out, so it is invalid under the current protocol and is retained only as historical provenance.
+The historical baseline included S23–S27 in training and cross-validation before their hold-out designation on 2026-10-21. The replacement run on 2026-10-22 used the same pipeline on **S1–S22** with new folds. Under the corrected protocol, **S23–S27 are reserved for final new-subject inference**. Their earlier exposure remains part of the record. [Historical baseline metadata](Baseline/baseline_20261010_REDACTED_NOHELDOUT/README.md) · [Replacement baseline](Baseline/baseline_20261022_holdout_separated/README.md)
 
-**Development subjects:** 22 · **Classes:** g01–g12; rest excluded · **Windows:** 60,182 per mode.
-
-**CV:** 5 repetition folds per subject (110 within-subject fits); 5 subject folds for new-subject, not LOSO. The iteration table reports subject-weighted macro-F1 means and sample SD across 22 subjects unless stated otherwise.
-
-**Primary metric:** macro-F1 · **Secondary metrics:** Cohen's κ, balanced accuracy and accuracy.
-
-**Headline spread:** mean, sample SD and min–max across 22 development subjects. New-subject across-fold macro-F1 is reported separately where available.
+Development used Ninapro DB1 exercise E1, 12 gestures (g01–g12), rest excluded, and 60,182 windows per mode. New-subject evaluation held out subjects in five folds. Within-subject evaluation held out repetitions in five folds per subject (110 folds). Each development subject contributed one out-of-fold score to the subject mean.
 
 ## Iteration log
 
-**November protocol clarification.** All new-subject results below use **No calibration** except iterations 3–5, which use **Whole session**. The historical normalization in iterations 3–5 used each subject's complete unlabelled recording, including future windows. In within-subject CV it also used held-out repetitions, so those three within-subject estimates have leakage. These rows are retained for provenance and are not valid replacements for fold-safe estimates.
+**Reading the scores.** NS = new-subject · **No calibration**, except where marked **Whole session**. WS = within-subject with held-out repetitions. Each score is mean macro-F1 ± sample standard deviation (SD) across 22 equally weighted development subjects. Parentheses give the subject range where the original log reports it. “Yes” means a higher mean than the named reference in that mode. The numbers in parentheses refer to the [original iteration log](RESULTS.md).
+
+RF = random forest, LDA = linear discriminant analysis, SVM = support vector machine (radial basis function kernel), k-NN = k-nearest neighbours, MLP = multilayer perceptron. A model suffix gives the feature count (e.g. RF-50). MAV = mean absolute value, RMS = root mean square, WL = waveform length, VAR = variance.
+
+In 2a–2c the signal normalization used each subject's entire unlabelled recording, including future windows. That defines the historical NS **Whole session** setting. In WS the same fit included test repetitions, so those WS estimates have leakage. Revision 2 reports the two documented WS corrections.
 
 | # | Date | What changed & why (one line) | Primary metric **with spread** | Better than previous? | If not — why it was kept | Commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-10-08 | Historical supplied baseline; verification on 2026-10-10 used all 27 subjects without a separate hold-out test | Invalid under current protocol | — | Provenance only; superseded | `379f1e6` |
-| 2 | 2026-10-22 | Reran unchanged pipeline on S1–S22; reserve S23–S27 | Within-subject macro-F1 0.794 ± 0.048, range 0.706–0.880; new-subject macro-F1 0.177 ± 0.055, range 0.064–0.276 across 22 subjects | Not comparable: different cohort and folds | Correct subject scope; no tuning or configuration search | `8ed9ab8` |
-| 3 | 2026-10-24 | Per-subject z-score, no filter | Within-subject macro-F1 0.773 ± 0.053, range 0.675–0.875; new-subject 0.242 ± 0.063, range 0.058–0.368 | Not assessed | Historical result; within-subject normalization leaked held-out repetitions | `ce1db46` |
-| 4 | 2026-10-24 | Peak scaling, no centering or filter, guard 0.05 | Within-subject macro-F1 0.795 ± 0.051, range 0.697–0.879; new-subject 0.195 ± 0.056, range 0.068–0.316 | Not assessed | Historical result; normalization was not fitted inside CV folds | `ce1db46` |
-| 5 | 2026-10-24 | Median 3 + Savitzky-Golay 5, order 2 + z-score | Within-subject macro-F1 0.763 ± 0.054, range 0.663–0.866; new-subject 0.244 ± 0.064, range 0.065–0.388 | Not assessed | Historical result; within-subject normalization leaked held-out repetitions | `ce1db46` |
-| 6 | 2026-10-25 | Ablation: remove RMS from the baseline feature set | Within-subject 0.788 ± 0.051; new-subject 0.178 ± 0.054 | Within: −0.006736; new: +0.001654 vs baseline | Small change kept as an RMS ablation | `9d3dcd9` |
-| 7 | 2026-10-25 | Ablation: remove rFFT mean frequency from the baseline feature set | Within-subject 0.797 ± 0.048; new-subject 0.178 ± 0.052 | Within: +0.002661; new: +0.000990 vs baseline | Small change kept as an rFFT ablation | `9d3dcd9` |
-| 8 | 2026-10-31 | Remove RMS from the expanded 70-feature set, producing 60 features | New-subject 0.1776 ± 0.0533; within-subject not evaluated | +0.0021 vs 70 features; 16/22 subjects improved | Kept for feature-set comparison | `b23e079` |
-| 9 | 2026-10-31 | Keep MAV, WL, VAR and relative MAV, 40 features | New-subject 0.1722 ± 0.0522 | −0.0033 vs 70 features; 6/22 subjects improved | Kept for feature-set comparison | `b23e079` |
-| 10 | 2026-10-31 | Keep MAV and relative MAV, 20 features | New-subject 0.1696 ± 0.0482 | −0.0059 vs 70 features; 9/22 subjects improved | Kept for feature-set comparison | `b23e079` |
-| 11 | 2026-11-01 | Random Forest with full feature set | Within-subject 0.809 ± 0.047, range 0.727–0.888; new-subject 0.176 ± 0.051, range 0.075–0.273 | Within +0.015 vs #2; new −0.001 | Full feature-set classifier comparison | `fa65e4f` |
-| 12 | 2026-11-01 | Random Forest with 40 time-domain features | Within-subject 0.812 ± 0.046, range 0.727–0.885; new-subject 0.172 ± 0.052, range 0.071–0.270 | Within +0.003 vs #11; new −0.004 | Strongest within-subject RF result; kept for comparison | `fa65e4f` |
-| 13 | 2026-11-01 | Random Forest with 20 amplitude features | Within-subject 0.807 ± 0.044, range 0.728–0.878; new-subject 0.170 ± 0.048, range 0.075–0.241 | Within −0.005 vs #12; new −0.002 | Smaller feature-set comparison | `fa65e4f` |
-| 14 | 2026-11-01 | LDA with baseline 50-feature set | Within-subject 0.716 ± 0.047, range 0.595–0.783; new-subject 0.190 ± 0.053, range 0.109–0.274 | Within −0.078 vs #2; new +0.013 | Strongest new-subject result; kept for ensemble comparison | `fa65e4f` |
-| 15 | 2026-11-01 | LDA with full 70-feature set | Within-subject 0.742 ± 0.051; new-subject 0.180 ± 0.063 | Within +0.026 vs #14; new −0.010 | Feature-set comparison | `fa65e4f` |
-| 16 | 2026-11-01 | LDA with 40 time-domain features | Within-subject 0.739 ± 0.051; new-subject 0.179 ± 0.065 | Within −0.003 vs #15; new −0.003 | Feature-set comparison | `fa65e4f` |
-| 17 | 2026-11-01 | LDA with 20 amplitude features | Within-subject 0.720 ± 0.052; new-subject 0.169 ± 0.066 | Within −0.019 vs #16; new −0.010 | Feature-set comparison | `fa65e4f` |
-| 18 | 2026-11-01 | SVM with baseline 50-feature set | Within-subject 0.757 ± 0.053; new-subject 0.181 ± 0.060 | Within −0.037 vs #2; new +0.004 | Classifier comparison | `fa65e4f` |
-| 19 | 2026-11-01 | SVM with full 70-feature set | Within-subject 0.777 ± 0.050; new-subject 0.179 ± 0.061 | Within +0.020 vs #18; new −0.002 | Feature-set comparison | `fa65e4f` |
-| 20 | 2026-11-01 | SVM with 40 time-domain features | Within-subject 0.792 ± 0.047; new-subject 0.175 ± 0.060 | Within +0.015 vs #19; new −0.004 | Feature-set comparison | `fa65e4f` |
-| 21 | 2026-11-01 | SVM with 20 amplitude features | Within-subject 0.798 ± 0.046; new-subject 0.162 ± 0.058 | Within +0.006 vs #20; new −0.013 | Feature-set comparison | `fa65e4f` |
-| 22 | 2026-11-01 | 5-NN with baseline 50-feature set | Within-subject 0.675 ± 0.062; new-subject 0.150 ± 0.039 | Within −0.119 vs #2; new −0.027 | Classifier comparison | `fa65e4f` |
-| 23 | 2026-11-01 | 5-NN with full 70-feature set | Within-subject 0.688 ± 0.055; new-subject 0.148 ± 0.036 | Within +0.013 vs #22; new −0.002 | Feature-set comparison | `fa65e4f` |
-| 24 | 2026-11-01 | 5-NN with 40 time-domain features | Within-subject 0.763 ± 0.050; new-subject 0.149 ± 0.043 | Within +0.075 vs #23; new +0.001 | Feature-set comparison | `fa65e4f` |
-| 25 | 2026-11-01 | 5-NN with 20 amplitude features | Within-subject 0.775 ± 0.051; new-subject 0.142 ± 0.043 | Within +0.012 vs #24; new −0.007 | Feature-set comparison | `fa65e4f` |
-| 26 | 2026-11-08 | Fixed 50/50 RF-time and LDA-baseline ensemble | Within-subject 0.764 ± 0.040, range 0.658–0.819; new-subject 0.191 ± 0.058, range 0.064–0.289 | Within −0.048 vs #12; new +0.001 vs #14 | Ensemble comparison; strongest new-subject component was LDA | `f5b35a3` |
-| 27 | 2026-11-08 | MLP with 60 features | Within-subject 0.7185 ± 0.0521, range 0.6025–0.8019; new-subject 0.1842 ± 0.0683, range 0.0579–0.3386 | New +0.0065 vs matched RF-60 reference; matched within-subject comparison not evaluated | Reference for MLP feature-count comparison | `32f03fd` |
-| 28 | 2026-11-08 | MLP with 40 time-domain features | Within-subject 0.7303 ± 0.0530; new-subject 0.1818 ± 0.0669 | Within +0.0117 vs #27; new −0.0024 | Fewer features improved within-subject mean | `32f03fd` |
-| 29 | 2026-11-08 | MLP with 20 amplitude features | Within-subject 0.7136 ± 0.0522; new-subject 0.1825 ± 0.0727 | Within −0.0167 vs #28; new +0.0007 | Nearly unchanged new-subject mean with lower within-subject performance | `32f03fd` |
-| 30 | 2026-11-24 | Random Forest with 40 time features and median 3 + Savitzky-Golay 5, order 2; no signal normalization | Within-subject 0.810 ± 0.047, range 0.720–0.884; new-subject 0.174 ± 0.052, range 0.068–0.265 | Within −0.002 vs #12; new +0.002 | Preprocessing comparison using the corrected no-normalization recipe | `bb8ab0f` |
-| 31 | 2026-11-24 | Fixed 50/50 RF-time and LDA-baseline ensemble with median 3 + Savitzky-Golay 5, order 2; no signal normalization | Within-subject 0.762 ± 0.041, range 0.653–0.817; new-subject 0.193 ± 0.059, range 0.059–0.290 | Within −0.002 vs #26; new +0.002 | Preprocessing comparison using the corrected no-normalization recipe | `9f7c992` |
-
-Iterations 14, 18 and 22 use iteration 2 as the baseline for the 50-feature baseline set. Iteration 26 uses the strongest classifier component in each mode: RF for within-subject and LDA for new-subject. Iterations 30 and 31 compare with iterations 12 and 26 respectively.
+| 1a (#1) | 2026-10-08 | Establish the supplied RF-50 baseline on all 27 subjects, verified on 2026-10-10. | Historical only. No valid development score. | NS N/A (historical baseline)<br>WS N/A (historical baseline) | not kept for development. The 27-subject run is retained for provenance. | `379f1e6` |
+| 1b (#2) · Revision 1 | 2026-10-22 | Rerun the unchanged RF-50 baseline on S1–S22 after the hold-out designation. | NS 0.177 ± 0.055 (0.064–0.276)<br>WS 0.794 ± 0.048 (0.706–0.880) | NS N/A (new cohort and folds)<br>WS N/A (new cohort and folds) | kept as the development reference for both modes under the corrected split. | `8ed9ab8` |
+| 2a (#3) | 2026-10-24 | Test per-subject z-score without filtering on RF-50 (1b). | NS · Whole session 0.242 ± 0.063 (0.058–0.368)<br>WS · leakage 0.773 ± 0.053 (0.675–0.875) | NS N/A (Whole session vs No calibration)<br>WS N/A (test repetitions in fit) | not kept for the No calibration pipeline. The z-score fit was revisited in 2R. | `ce1db46` |
+| 2b (#4) | 2026-10-24 | Test per-subject peak scaling (guard 0.05) on RF-50 (1b), without centering or filtering. | NS · Whole session 0.195 ± 0.056 (0.068–0.316)<br>WS · leakage 0.795 ± 0.051 (0.697–0.879) | NS N/A (Whole session vs No calibration)<br>WS N/A (test repetitions in fit) | not kept for the No calibration pipeline. The fit required the test recording. | `ce1db46` |
+| 2c (#5) | 2026-10-24 | Test median (3) and Savitzky–Golay (5, order 2) smoothing with z-score on RF-50 (1b). | NS · Whole session 0.244 ± 0.064 (0.065–0.388)<br>WS · leakage 0.763 ± 0.054 (0.663–0.866) | NS N/A (Whole session vs No calibration)<br>WS N/A (test repetitions in fit) | not kept with whole-session z-score. The filters alone were later tested in 9a and 10a. | `ce1db46` |
+| 2R · Revision 2 | 2026-10-28 | Revisit the WS fits in 2a and 2c using training repetitions only. | WS z-score 0.771 ± 0.052 (0.678–0.865)<br>WS smoothing + z-score 0.761 ± 0.053 (0.664–0.862) | NS N/A (WS correction)<br>WS N/A (earlier fits leaked test repetitions) | kept the fold-fitted WS estimates for these two recipes. The historical NS scores retain their Whole session setting. | `40be07b` |
+| 3a (#6) | 2026-10-25 | Remove RMS from each baseline channel to test its contribution. | NS 0.178 ± 0.054 (0.079–0.271)<br>WS 0.788 ± 0.051 (0.692–0.877) | vs RF-50 (1b)<br>NS yes (+0.001654), WS no (−0.006736) | not kept as a standalone pipeline. The RMS ablation informed the feature-set comparison. | `9d3dcd9` |
+| 3b (#7) | 2026-10-25 | Remove the frequency centroid (rFFT mean frequency) from each baseline channel. | NS 0.178 ± 0.052 (0.065–0.261)<br>WS 0.797 ± 0.048 (0.703–0.881) | vs RF-50 (1b)<br>NS yes (+0.000990), WS yes (+0.002661) | not kept as a standalone pipeline. The small gains informed which descriptor sets to examine. | `9d3dcd9` |
+| 4a (#8) | 2026-10-31 | Remove RMS from the expanded 70-feature input to test RF-60. | NS 0.1776 ± 0.0533<br>WS unevaluated | vs RF-70 (full set)<br>NS yes (+0.0021, 16/22 improved)<br>WS N/A (unevaluated) | kept provisionally. RF-60 had the highest NS mean of these four sets and supplied the matched input for MLP-60. | `b23e079` |
+| 4b (#9) | 2026-10-31 | Test RF-40 with the time-domain set (MAV, WL, VAR and relative MAV). | NS 0.1722 ± 0.0522<br>WS unevaluated | vs RF-70 (full set)<br>NS no (−0.0033, 6/22 improved)<br>WS N/A (unevaluated) | not kept as the MLP reference input. The NS mean fell below RF-60. The 40-feature set reappears in 5b and 8a. | `b23e079` |
+| 4c (#10) | 2026-10-31 | Test RF-20 with the amplitude set (MAV and relative MAV). | NS 0.1696 ± 0.0482<br>WS unevaluated | vs RF-70 (full set)<br>NS no (−0.0059, 9/22 improved)<br>WS N/A (unevaluated) | not kept as the MLP reference input. The amplitude set had the lowest NS mean and was tested again in 5c and 8b. | `b23e079` |
+| 5a (#11) | 2026-11-01 | Test RF-70 with all expanded descriptors in the planned grid. | NS 0.176 ± 0.051 (0.075–0.273)<br>WS 0.809 ± 0.047 (0.727–0.888) | vs RF-50 (1b)<br>NS no, WS yes | not kept. RF-40 scored higher in WS (0.812 vs 0.809), and RF-70 fell below RF-50 in NS. | `fa65e4f` |
+| 5b (#12) | 2026-11-01 | Test RF-40 with time-domain descriptors in the planned grid. | NS 0.172 ± 0.052 (0.071–0.270)<br>WS 0.812 ± 0.046 (0.727–0.885) | vs RF-50 (1b)<br>NS no, WS yes | kept for the ensemble. RF-40 had the highest WS mean in the grid (0.812). | `fa65e4f` |
+| 5c (#13) | 2026-11-01 | Test RF-20 with amplitude descriptors in the planned grid. | NS 0.170 ± 0.048 (0.075–0.241)<br>WS 0.807 ± 0.044 (0.728–0.878) | vs RF-50 (1b)<br>NS no, WS yes | not kept. RF-40 scored higher in both modes. | `fa65e4f` |
+| 5d (#14) | 2026-11-01 | Test LDA-50 with the baseline descriptors in the planned grid. | NS 0.190 ± 0.053 (0.109–0.274)<br>WS 0.716 ± 0.047 (0.595–0.783) | vs RF-50 (1b)<br>NS yes, WS no | kept for the ensemble. LDA-50 had the highest NS mean in the grid (0.190). | `fa65e4f` |
+| 5e (#15) | 2026-11-01 | Test LDA-70 with all expanded descriptors in the planned grid. | NS 0.180 ± 0.063 (0.075–0.315)<br>WS 0.742 ± 0.051 (0.607–0.806) | vs RF-50 (1b)<br>NS yes, WS no | not kept. Its NS mean (0.180) fell below LDA-50, and its WS mean fell below RF-50. | `fa65e4f` |
+| 5f (#16) | 2026-11-01 | Test LDA-40 with time-domain descriptors in the planned grid. | NS 0.179 ± 0.065 (0.071–0.315)<br>WS 0.739 ± 0.051 (0.593–0.802) | vs RF-50 (1b)<br>NS yes, WS no | not kept. Its NS mean (0.179) fell below LDA-50, and its WS mean fell below RF-50. | `fa65e4f` |
+| 5g (#17) | 2026-11-01 | Test LDA-20 with amplitude descriptors in the planned grid. | NS 0.169 ± 0.066 (0.060–0.278)<br>WS 0.720 ± 0.052 (0.573–0.780) | vs RF-50 (1b)<br>NS no, WS no | not kept. Both means fell below RF-50. | `fa65e4f` |
+| 5h (#18) | 2026-11-01 | Test SVM-50 with the baseline descriptors in the planned grid. | NS 0.181 ± 0.060 (0.060–0.285)<br>WS 0.757 ± 0.053 (0.639–0.836) | vs RF-50 (1b)<br>NS yes, WS no | not kept. Its NS mean (0.181) fell below LDA-50, and its WS mean fell below RF-50. | `fa65e4f` |
+| 5i (#19) | 2026-11-01 | Test SVM-70 with all expanded descriptors in the planned grid. | NS 0.179 ± 0.061 (0.067–0.306)<br>WS 0.777 ± 0.050 (0.670–0.851) | vs RF-50 (1b)<br>NS yes, WS no | not kept. Its NS mean (0.179) fell below LDA-50, and its WS mean fell below RF-50. | `fa65e4f` |
+| 5j (#20) | 2026-11-01 | Test SVM-40 with time-domain descriptors in the planned grid. | NS 0.175 ± 0.060 (0.069–0.309)<br>WS 0.792 ± 0.047 (0.696–0.872) | vs RF-50 (1b)<br>NS no, WS no | not kept. Both means fell below RF-50. | `fa65e4f` |
+| 5k (#21) | 2026-11-01 | Test SVM-20 with amplitude descriptors in the planned grid. | NS 0.162 ± 0.058 (0.067–0.294)<br>WS 0.798 ± 0.046 (0.704–0.875) | vs RF-50 (1b)<br>NS no, WS yes | not kept. The WS gain over RF-50 left it below RF-40 (0.798 vs 0.812), and its NS mean fell to 0.162. | `fa65e4f` |
+| 5l (#22) | 2026-11-01 | Test 5-NN with the 50 baseline features in the planned grid. | NS 0.150 ± 0.039 (0.077–0.219)<br>WS 0.675 ± 0.062 (0.543–0.754) | vs RF-50 (1b)<br>NS no, WS no | not kept. Both means fell below RF-50. | `fa65e4f` |
+| 5m (#23) | 2026-11-01 | Test 5-NN with all 70 expanded features in the planned grid. | NS 0.148 ± 0.036 (0.082–0.208)<br>WS 0.688 ± 0.055 (0.561–0.780) | vs RF-50 (1b)<br>NS no, WS no | not kept. Both means fell below RF-50. | `fa65e4f` |
+| 5n (#24) | 2026-11-01 | Test 5-NN with the 40 time-domain features in the planned grid. | NS 0.149 ± 0.043 (0.071–0.224)<br>WS 0.763 ± 0.050 (0.673–0.859) | vs RF-50 (1b)<br>NS no, WS no | not kept. Both means fell below RF-50. | `fa65e4f` |
+| 5o (#25) | 2026-11-01 | Test 5-NN with the 20 amplitude features in the planned grid. | NS 0.142 ± 0.043 (0.077–0.216)<br>WS 0.775 ± 0.051 (0.686–0.867) | vs RF-50 (1b)<br>NS no, WS no | not kept. Both means fell below RF-50, with the lowest NS mean in the grid (0.142). | `fa65e4f` |
+| 6a (#26) | 2026-11-08 | Combine RF-40 (5b) and LDA-50 (5d) with fixed 50/50 probability weights. | NS 0.191 ± 0.058 (0.064–0.289)<br>WS 0.764 ± 0.040 (0.658–0.819) | NS yes (+0.001 vs LDA-50, 5d)<br>WS no (−0.048 vs RF-40, 5b) | kept as the unfiltered ensemble reference for 10a, with both weights fixed. | `f5b35a3` |
+| 7a (#27) | 2026-11-08 | Test MLP-60 on the same input as RF-60 (4a). | NS 0.1842 ± 0.0683 (0.0579–0.3386)<br>WS 0.7185 ± 0.0521 (0.6025–0.8019) | vs RF-60 (4a)<br>NS yes (+0.0066)<br>WS N/A (no matched RF-60 result) | kept as the MLP reference for the 40- and 20-feature inputs. | `32f03fd` |
+| 8a (#28) | 2026-11-08 | Test whether 40 time-domain features suffice for the MLP. | NS 0.1818 ± 0.0669 (0.0628–0.3427)<br>WS 0.7303 ± 0.0530 (0.6040–0.8132) | vs MLP-60 (7a)<br>NS no (−0.0024), WS yes (+0.0117) | not kept for the final pipeline. MLP-40 led the three MLP inputs in WS but scored below MLP-60 in NS. | `32f03fd` |
+| 8b (#29) | 2026-11-08 | Test the smaller 20-feature amplitude input for the MLP. | NS 0.1825 ± 0.0727 (0.0477–0.3772)<br>WS 0.7136 ± 0.0522 (0.5930–0.8059) | vs MLP-60 (7a)<br>NS no (−0.0018), WS no (−0.0049) | not kept. Both means fell below MLP-60. The team closed the MLP branch after comparing all three inputs. | `32f03fd` |
+| 8R · Revision 3 | 2026-11-19 | Audit the folds used in 7a, 8a and 8b and make the MLP runner read both modes from the archived assignments. | Full-run change in macro-F1 unmeasured. Published scores use the original MLP folds. | NS N/A (all five folds matched)<br>WS N/A (no full corrected rerun) | kept the archived-fold reader for reproducibility. Six of 110 historical WS folds differed in repetition assignment. | `12d09b7` |
+| 9a (#30) | 2026-11-24 | Apply median (3) then Savitzky–Golay (5, order 2) to RF-40 without signal normalization. | NS 0.174 ± 0.052 (0.068–0.265)<br>WS 0.810 ± 0.047 (0.720–0.884) | vs unfiltered RF-40 (5b)<br>NS yes (+0.002), WS no (−0.002) | kept for the ensemble test. The team prioritized the small NS gain and accepted the small WS loss. | `bb8ab0f` |
+| 10a (#31) | 2026-11-24 | Apply the same window smoothing to the fixed 50/50 RF-40 + LDA-50 ensemble. | NS 0.193 ± 0.059 (0.059–0.290)<br>WS 0.762 ± 0.041 (0.653–0.817) | vs unfiltered ensemble (6a)<br>NS yes (+0.002), WS no (−0.002) | kept as the development pipeline. The team prioritized the small NS gain and accepted the small WS loss. | `9f7c992` |
 
 ### MLP predictions: Cohen's κ
+
+For 7a and 8a–8b, subject means, sample SDs and ranges use the 22 development subjects. Pooled κ uses all 60,182 out-of-fold predictions in each mode. New-subject used No calibration. The predictions retain the original MLP folds (see 8R).
 
 | Features | Mode | Subject κ mean ± SD | Subject range | Pooled κ |
 |---|---|---:|---:|---:|
@@ -68,21 +65,21 @@ Iterations 14, 18 and 22 use iteration 2 as the baseline for the 50-feature base
 | 60 | within-subject | 0.6935 ± 0.0573 | 0.5661–0.7821 | 0.6938 |
 | 60 | new-subject | 0.1472 ± 0.0703 | −0.0123–0.2914 | 0.1449 |
 
-The historical MLP runner used a 64-unit network, dropout 0.2, balanced cross-entropy, Adam at learning rate 0.001, seed 0 and 20 epochs with batch size 256.
+The historical MLP had 64 hidden units, dropout 0.2, balanced cross-entropy, Adam at learning rate 0.001, seed 0, 20 epochs and batch size 256. For 7a, the unrounded NS subject means give 0.1842233 − 0.1776465 = 0.0065768, reported here as +0.0066. The original log gives +0.0065. [MLP figure and prediction provenance](MLP_verified/README.md) · [Development evidence and fold audit](audit_20261119/README.md)
 
 ### Current preprocessing without signal normalization
 
-The later no-normalization recipe retained Option 3's median and Savitzky-Golay filtering: median length 3, then Savitzky-Golay length 5 and polynomial order 2. It applied no per-subject/per-window signal normalization. The feature scaler remained fitted on the training fold as part of the classifier.
+The archived RF-50 run isolates smoothing on the baseline features. Both filters act within each completed window. Only the feature scaler is fitted, using the training fold. [Preprocessing specification](FOLD_SAFE_PREPROCESSING.md)
 
 | Recipe | Within-subject macro-F1, mean ± SD across subjects | New-subject macro-F1, mean ± SD across subjects | New-subject macro-F1, mean ± SD across 5 folds | Archive |
 |---|---:|---:|---:|---|
-| Median 3 + Savitzky-Golay 5, order 2, no signal normalization | 0.793 ± 0.049 | 0.177 ± 0.053 | 0.191 ± 0.012 | [Development replay](Preprocessing/no_normalization_audit_20261119/) |
+| RF-50, median 3 + Savitzky–Golay 5, order 2, no signal normalization | 0.793 ± 0.049 | 0.177 ± 0.053 | 0.191 ± 0.012 | [Development replay](Preprocessing/no_normalization_audit_20261119/) |
 
-The smoothing run reported one out-of-fold prediction per development window, with split assignments and source hashes checked. Hold-out reads were not instrumented and no hold-out evaluation was performed.
+The subject columns cover 22 people. The new-subject setting was No calibration. The archive reports one out-of-fold prediction per development window and checks on split assignments and source hashes. The run did not evaluate the hold-out or instrument hold-out reads.
 
 ### Feature-set results
 
-All feature-set comparisons used identical subject-grouped development splits and equal weight across the 22 development subjects.
+The RF comparisons in 4a–4c use the same five new-subject · No calibration folds. Each of the 22 development subjects has equal weight. The differences are paired against RF-70.
 
 | Feature set | Count | New subjects: mean subject macro-F1 ± SD | Difference vs 70 features |
 |---|---:|---:|---:|
@@ -91,73 +88,90 @@ All feature-set comparisons used identical subject-grouped development splits an
 | Time-domain: MAV, WL, VAR, relative MAV | 40 | 0.1722 ± 0.0522 | −0.0033 |
 | Amplitude: MAV and relative MAV | 20 | 0.1696 ± 0.0482 | −0.0059 |
 
-The 60-feature set exceeded the 70-feature set for 16 of 22 subjects and in all five pooled test-fold scores. It exceeded the 40-feature set in four of five pooled test-fold scores.
+RF-60 exceeded RF-70 for 16 of 22 subjects and in all five pooled test-fold scores. It exceeded RF-40 in four of five pooled test-fold scores. A separate feature-selection report gives 14 of 22 for RF-60 vs RF-70. This table uses the audited CSVs, whose subject and fold scores the RF replays reproduced. [Audited feature-set CSVs](audit_20261119/feature_selection/) · [Feature-selection report](feature_selection/feature_selection/RESULTS_feature_selection.md)
 
 ### Baseline provenance
 
-- The corrected baseline used S1–S22, 60,182 windows per mode, and reserved S23–S27.
-- Iteration 2: within-subject macro-F1 0.794 ± 0.048 across 22 subjects; new-subject 0.177 ± 0.055 across 22 subjects.
-- New-subject across the five subject folds: macro-F1 0.190 ± 0.016.
-- Complete fold and prediction checks passed; 115 fits were run; 8 existing hold-out guard tests passed; zero reserved MAT reads occurred.
-- The final hold-out score is pending. `EXPECTED_SCORE.md` is explicitly a draft and is not registered.
+The corrected RF-50 baseline (1b) evaluated one configuration on S1–S22. Its archive records 115 fits, eight passing hold-out guard tests, zero reserved MAT reads, and complete fold and prediction checks. The historical registration and verification commits are `379f1e6` and `0b85ef5`. [Baseline decisions](Baseline/BASELINE.md) · [Pinned baseline runner](https://github.com/pietroveneri/SP_CM2013_Capstone-T2-EMG-Ninapro/blob/a534402e790e014265de3837accf4b97b6d45f28/src/run_baseline.py) · [Baseline command](../README.md#classical-experiments)
 
-## ⚠️ Before adding more configurations: the garden of forking paths
+The replacement archive preserves the execution record and the checks on the change of cohort. [Run metadata](Baseline/baseline_20261022_holdout_separated/run.json) · [Validation](Baseline/baseline_20261022_holdout_separated/validation.json) · [Environment](Baseline/baseline_20261022_holdout_separated/environment.json) · [Cleanup audit](Baseline/baseline_20261022_holdout_separated/cleanup_audit.json)
 
-The development and hold-out subject groups must remain separate. The harness guards against subject overlap within a run, but it cannot prevent repeated tuning against the same development subjects from creating selection bias.
+## ⚠️ Before you fill in many rows — the garden of forking paths
 
-The repository records 31 numbered iterations plus additional feature-set, preprocessing, classifier and MLP comparisons. It does not record a fixed, predeclared comparison budget or an explicit untouched development set for every later experiment. Therefore, the exact number of unique configurations and the prior tuning pressure are not fully recoverable from the existing results log.
+| approach | what you do | what it costs |
+|---|---|---|
+| 1 November grid | The team confirms it fixed **15 alternatives plus the RF-50 reference** before seeing the grid results. Each alternative in 5a–5o was compared with 1b in both modes. | The earliest Git entry identified (`46ba9c6`) describes classifier results in its commit message and lists all 15 with blank metric cells. The first populated table is at `3a0b051`. The team confirms when it chose the list. |
+| Numbered development runs | **28 distinct configurations**, including RF-50, appear in the 31 original rows. Excluding historical 1a leaves 30 development rows. RF-40 (4b/5b) and RF-20 (4c/5c) each appear twice. | The team used the same S1–S22 development folds to compare options and estimate performance. Choosing among them can favor configurations suited to these subjects. |
+| Retrospective archive count | At least 41 distinct development configurations are documented across the log and supporting archives. The 13 additional configurations are itemized in Final numbers. Each configuration counts once across modes, folds, replays and smoke tests. | The archives establish a lower bound. Advance planning is confirmed for the 15 grid alternatives. The role of each additional run in the final choice is only partially documented. |
 
-Treat small margins cautiously. Several headline differences are below the corresponding subject or fold spread. Kept configurations should be justified by simplicity, robustness or a separate ablation purpose rather than only by the highest mean.
+The smoothed ensemble gained about 0.002 in mean NS subject macro-F1 over the unfiltered ensemble. This margin is small relative to the subject SD of 0.059. The team accepted a WS drop of about 0.002 because it prioritized NS performance.
 
-The preprocessing stages in historical iterations 3–5 must also be distinguished from later preprocessing. Per-subject z-score normalization estimated from the complete recording or held-out repetitions is a learned/calibration stage and was leakage-prone in those runs. The later median/Savitzky-Golay recipes are fixed/stateless operations. The feature scaler in the classical runs is fitted within each training fold.
-
-## Decision log — choices behind the numbers
+## Decision log — the choices behind the numbers
 
 | Pipeline module | Option chosen | Alternative(s) considered | Why this one (one sentence) | Iteration | Revised later? |
 |---|---|---|---|---|---|
-| 1. Data loading | Ninapro DB1 exercise E1; S1–S22; restimulus/rerepetition used; rest excluded | Historical all-27-subject scope | S23–S27 must remain reserved for final new-subject inference | 2 | Yes: corrected the subject scope |
-| 2. Preprocessing | Final correction: fixed median 3 + Savitzky-Golay 5, order 2; no signal normalization | Z-score normalization, peak scaling, median 7, high-pass + smoothing 7, guarded average reference | The later no-normalization recipe avoids whole-recording/hold-out calibration and is directly reproducible inside each fixed window | 30–31 | Yes: iterations 3–5 used leaky whole-session normalization; later normalization was removed |
-| 3. Feature extraction | Baseline 50 features, expanded feature matrix, 60/40/20 time/amplitude feature sets and MLP feature representations | Other possible representations not recorded | Ablations and feature-count comparisons separated RMS, frequency, time-domain and amplitude contributions | 6–29 | Yes: RMS and mean-frequency ablations; later feature-set reductions |
-| 4. Feature selection | `select="none"` in the classical runs; 70/60/40/20-column feature families | ANOVA or learned selector | Preserved the supplied features and made each feature-count comparison explicit | 2–31 | Yes: compared 70, 60, 40 and 20 feature representations |
-| 5. Classification, incl. imbalance | Supplied Random Forest (200 trees), shrinkage LDA, RBF SVM, 5-NN and later MLP | Other classifier configurations | Compared multiple families under the same folds; RF and LDA provided the strongest ensemble components in their respective modes | 11–31 | Yes: RF/LDA/SVM/5-NN/MLP and fixed ensemble comparisons |
-| 6. Inference | 5 repetition folds per subject within-subject; 5 subject folds new-subject; no hold-out read | Historical all-27-subject folds | Group-aware splits prevent subject or repetition overlap in the development estimates | 2 | Yes: hold-out subject folds corrected and historical exposure disclosed |
-| 7. Reporting | Macro-F1 as headline; κ, balanced accuracy and accuracy as secondary metrics; subject and pooled/fold spreads | Accuracy-only or pooled-only reporting | Macro-F1 and subject spread expose class balance and between-subject variability | 2–31 | Yes: historical results were relabelled and leakage was disclosed |
+| 1. Data loading | DB1 E1, S1–S22 for development, S23–S27 for final NS inference. Use corrected gesture and repetition labels (`restimulus`, `rerepetition`) and exclude rest to retain 12 gestures. | Historical all-27-subject training and CV. | Reserving five subjects separates final inference from development under the revised protocol. | 1a → 1b | Yes, 1b corrected the cohort and regenerated the folds. |
+| 2. Preprocessing | For 10a, apply a 3-sample median filter followed by a 5-sample, order-2 Savitzky–Golay filter per channel inside each 200 ms window. Use no signal normalization. Fit the feature scaler on the training fold. | Unfiltered input, whole-session z-score or peak scaling, and smoothing with z-score. | The centered filters require a complete window and gave a small NS gain that the team prioritized over the small WS loss. | 2a–2c, 2R, 9a, 10a | Yes, 2R corrected the WS normalization fit and 9a–10a tested smoothing alone. |
+| 3. Feature extraction | Per channel, RF-40 uses MAV, WL, VAR and relative MAV. LDA-50 uses MAV, RMS, WL, VAR and frequency centroid. | Baseline ablations, the full 70, the 60 without RMS and the 20 amplitude features. | RF-40 led the grid in WS and LDA-50 led in NS, while RF-60 supplied the provisional input for the MLP comparison. | 3a–4c, 5b, 5d, 6a, 7a–8b | Yes, 5b and 5d supplied different inputs to the ensemble. |
+| 4. Feature selection | Use fixed descriptor subsets with `select="none"` in the classical pipelines. | The 70-, 60-, 50-, 40- and 20-feature inputs and the baseline descriptor ablations. | Fixed columns make the descriptor change explicit in each comparison. | 1b, 3a–5o, 6a, 9a–10a | Feature subsets changed. The classical selector stayed at `"none"`. |
+| 5. Classification, incl. `imbalance` | RF with 200 trees, seed 0 and balanced class weights. LDA with solver `lsqr`, automatic shrinkage and no class reweighting. | Other RF and LDA inputs, radial basis function SVM, 5-NN and MLP. | The two components had the strongest grid means in their respective modes under these class-weight settings. | 1b, 5a–5o, 6a, 7a–8b | Yes, 6a paired RF-40 with LDA-50. |
+| 6. Inference | Average RF-40 and LDA-50 class probabilities with fixed 50/50 weights, then select the class with the highest mean probability. | Either component alone, then the same ensemble without smoothing. | Keeping the weights fixed allowed 10a to test the effect of smoothing on the same ensemble. | 5b, 5d → 6a → 10a | 10a added window smoothing and retained the decision rule. |
+| 7. Reporting | Use mean macro-F1 and sample SD across subjects for development comparisons. Report balanced accuracy, accuracy, Cohen's κ and pooled recall by gesture. For expected-score registration use mean macro-F1 and sample SD across the five NS · No calibration folds. | Pooled window scores and individual fold scores answer different aggregation questions. | Subject spread shows between-person variability, while the five-fold summary supplies the statistic required for registration. | 1b–10a | 1b disclosed the historical exposure, 2R qualified the normalization results and 8R identified the MLP fold difference. Registration was still a draft at `b5045d2`. |
 
-## Revisions — the ones that went backwards
+## Revisions — the ones that went **backwards** (Criterion 9's actual evidence)
 
 | # | The downstream result that triggered it | Which earlier decision it indicted | What you changed | What happened to the metric |
 |---|---|---|---|---|
-| 1 | Hold-out protocol revealed that S23–S27 had been included in the historical training/CV | All-27-subject baseline scope | Reran the supplied pipeline on S1–S22 and regenerated development folds | The new-subject baseline became macro-F1 0.177 ± 0.055 across 22 subjects, not directly comparable with the invalid all-27 result |
-| 2 | Test repetitions contributed to normalization in historical iterations 3–5 | Fitting per-subject statistics before splitting repetitions | Refit z-score normalization on training repetitions for within-subject CV; retained historical new-subject whole-session results only as offline evidence | Fold-safe within-subject macro-F1 was 0.771 ± 0.052 for z-score and 0.761 ± 0.053 for median/Savitzky-Golay + z-score |
-| 3 | Iterations 30–31 required a preprocessing result that excluded signal normalization while preserving the Option 3 filter | Historical Option 3 code still included Z-score normalization | Added the fixed `median-savgol` recipe and applied no signal normalization; retained the feature scaler inside each training fold | RF result: 0.810 ± 0.047 within-subject and 0.174 ± 0.052 new-subject; ensemble result: 0.762 ± 0.041 within-subject and 0.193 ± 0.059 new-subject |
+| 1b (#2) · Revision 1 | After the hold-out designation, the baseline audit found that S23–S27 had contributed to training and CV. | 1a used all 27 subjects for development. | Reran the same RF-50 pipeline on S1–S22 and regenerated the folds. | Mean subject macro-F1 ± sample SD across 22 subjects was 0.177 ± 0.055 for NS · No calibration and 0.794 ± 0.048 for WS. The cohort and folds changed, precluding a direct comparison. [Corrected baseline](Baseline/baseline_20261022_holdout_separated/README.md) |
+| 2R · Revision 2 | Test repetitions contributed to the WS normalization statistics in 2a–2c. | The original fit used each subject's whole recording before splitting repetitions. | For the two documented corrections, fit normalization using only that subject's training repetitions. The historical NS results retain their Whole session interpretation. | Corrected WS macro-F1 across 22 subjects (mean ± sample SD) was 0.771 ± 0.052 for z-score and 0.761 ± 0.053 for smoothing plus z-score. [Z-score report](Preprocessing/fold_safe_20261028/zscore/within_subject/report.md) · [Smoothing plus z-score report](Preprocessing/smooth_20261028/median_savgol_zscore/within_subject/report.md) |
+| 8R · Revision 3 | The MLP fold audit matched all five NS folds but found different repetition assignments in 6 of 110 WS folds. | The historical MLP runner generated its own splits for 7a and 8a–8b. | Changed the runner to read the archived folds in both modes. | Published NS and WS macro-F1 describe the original folds. The effect of the correction on full-run macro-F1 remains unmeasured. [MLP fold audit](audit_20261119/README.md#mlp-folds-and-figures) |
 
 ## Who did what
 
 | Iteration | Who | Modules / tasks owned | Reviewed by |
 |---|---|---|---|
-| 1 | Pietro | Ran the supplied baseline and recorded historical results | Invalid under corrected protocol |
-| 2 | Pietro | Executed corrected runner; verified hold-out guards and artifacts; updated baseline and decision records | Full team |
-| 3 | Hannah | Added preprocessing including per-subject z-score | Full team; later marked as within-subject leakage/whole-session calibration |
-| 4 | Hannah | Added peak scaling preprocessing | Full team; later marked as historical whole-session calibration |
-| 5 | Hannah | Added median/Savitzky-Golay preprocessing with z-score | Full team; later marked as within-subject leakage/whole-session calibration |
-| 6 | Pietro | Ablation removing RMS | Full team |
-| 7 | Pietro | Ablation removing rFFT mean frequency | Full team |
-| 8–10 | Thomas | Feature extraction and feature-set comparisons | Full team |
-| 11–26 | Pietro | Classifier comparisons and fixed ensemble work | Full team |
-| 27–29 | Thomas | Implemented and evaluated the feature-based MLP | Full team |
-| 30 | Hannah | Random Forest median/Savitzky-Golay preprocessing run | Full team |
-| 31 | Hannah | Committed the median/Savitzky-Golay ensemble runner | Full team |
+| 1a (#1) | Pietro | Ran the supplied baseline and recorded the historical results. | Unrecorded |
+| 1b (#2) · Revision 1 | Pietro | Reran RF-50 on S1–S22, checked hold-out guards and prediction artifacts, and documented the corrected baseline. | Full team |
+| 2a (#3) | Hannah | Evaluated per-subject z-score without filtering. | Full team |
+| 2b (#4) | Hannah | Evaluated guarded peak scaling. | Full team |
+| 2c (#5) | Hannah | Evaluated median and Savitzky–Golay smoothing with z-score. | Full team |
+| 2R · Revision 2 | Pietro | Corrected the WS normalization fit and archived the two training-repetition-only results. | Unrecorded |
+| 3a (#6) | Pietro | Tested the baseline without RMS. | Full team |
+| 3b (#7) | Pietro | Tested the baseline without the frequency centroid. | Full team |
+| 4a (#8) | Thomas | Compared the 60-feature input without RMS against RF-70. | Full team |
+| 4b (#9) | Thomas | Compared the 40 time-domain features against RF-70. | Full team |
+| 4c (#10) | Thomas | Compared the 20 amplitude features against RF-70. | Full team |
+| 4a–4c (#8–10) | Pietro | Corrected the order of the feature names to match the values emitted by the shared extractor (`b23e079`). | Unrecorded |
+| 5a–5o (#11–25) | Pietro | Compared all 15 classical alternatives with RF-50 in both modes. | Full team |
+| 6a (#26) | Pietro | Built and evaluated the fixed 50/50 RF-40 + LDA-50 ensemble against the strongest component in each mode. | Full team |
+| 7a (#27) | Thomas | Implemented and evaluated MLP-60, using RF-60 as the matched NS reference. | Full team |
+| 8a (#28) | Thomas | Evaluated MLP-40 against MLP-60. | Full team |
+| 8b (#29) | Thomas | Evaluated MLP-20 against MLP-60, completing the input comparison. | Full team |
+| 8R · Revision 3 | Pietro | Audited the original MLP splits and corrected the runner to read the archived folds in both modes. | Unrecorded |
+| 9a (#30) | Hannah | Evaluated smoothed RF-40 against the unfiltered RF-40 component. | Full team |
+| 10a (#31) | Hannah | Implemented the smoothed ensemble runner and recorded the comparison with 6a. The team decided to retain smoothing. | Full team |
 
-## Final numbers
+## Final numbers (fill in once, at the end)
+
+All ± values below are means with sample SD. Subject and fold summaries give equal weight to each subject or fold, respectively. Per-gesture recall pools out-of-fold predictions across windows.
+## Final numbers (fill in once, at the end)
 
 | | Value | Under what split |
 |---|---|---|
-| Primary metric, development (mean + spread) | Supplied baseline: within-subject macro-F1 0.794 ± 0.048; new-subject 0.177 ± 0.055 across 22 subjects | Repetition folds within subjects; 5 subject folds for new-subject |
-| Secondary metrics (macro-F1 / balanced accuracy / per-class recall) | Baseline Cohen's κ mean 0.776 within-subject and 0.127 new-subject; balanced accuracy mean 0.793 within-subject and 0.201 new-subject | 22 development subjects |
-| Held-out set — scored once, never tuned against | **Not yet scored / not registered** | S23–S27 remain reserved |
-| Supplied baseline, same harness | Within-subject 0.794 ± 0.048; new-subject 0.177 ± 0.055 macro-F1 across 22 subjects | S1–S22 development cohort |
-| Yardstick from the dataset card | Published Ninapro DB1 within-subject accuracy ~0.75–0.90; cross-subject has no strong published ceiling | Within-subject and new-subject are separate deployment questions |
-| **Configurations compared** before settling | 31 numbered iterations plus numerous feature-set, classifier, preprocessing and MLP variants; exact unique total is not recorded | Development folds |
-| How option comparison was kept separate from final reporting | There is no recorded predeclared comparison budget or explicit untouched DEV set covering every comparison. The corrected hold-out subjects were reserved before development scoring. | S23–S27; S1–S22 used for development comparisons |
+| Primary metric, development (mean + spread) |  |  |
+| Secondary metrics (macro-F1 / balanced accuracy / per-class recall) |  |  |
+| Held-out set — **scored once, never tuned against** |  |  |
+| Supplied baseline, same harness |  |  |
+| Yardstick from the dataset card (human ceiling / benchmark / chance) |  |  |
+| **Configurations compared** before settling (a number) |  | on DEV folds / on the evaluation folds — say which |
+| How option comparison was kept separate from final reporting |  | *e.g.* "separate DEV groups" / "budget of 6, fixed in advance" |
+
+The supporting archives document the following 13 additional configurations.
+
+- Two fold-fitted normalization recipes on RF-50, documented in 2R. [Z-score](Preprocessing/fold_safe_20261028/zscore/) · [Smoothing plus z-score](Preprocessing/smooth_20261028/median_savgol_zscore/)
+- Two preprocessing options (02 and 03) tested on the expanded extractor. [Archived option comparison](feature_selection/compare_options.txt)
+- Four 3-NN variants using the baseline, full, time-domain and amplitude inputs. [3-NN run log](classifiers/knn/knn_20261031_base_code_3nn)
+- Four joint MAV/RMS ablations, one each for RF, LDA, SVM and 5-NN. [Ablation results](feature_selection/baseline_remove_abs/results_remove_abs.md)
+- One RF-50 run with window smoothing and no signal normalization. [RF-50 smoothing archive](Preprocessing/no_normalization_audit_20261119/)
 
 *Grading: `CAPSTONE_REPORT_RUBRIC.md` (team, 30 pts) and `INDIVIDUAL_ASSESSMENT.md` (individual, 10 pts).*
