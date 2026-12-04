@@ -14,7 +14,9 @@ Development used Ninapro DB1 exercise E1, 12 gestures (g01–g12), rest excluded
 
 RF = random forest, LDA = linear discriminant analysis, SVM = support vector machine (radial basis function kernel), k-NN = k-nearest neighbours, MLP = multilayer perceptron. A model suffix gives the feature count (e.g. RF-50). MAV = mean absolute value, RMS = root mean square, WL = waveform length, VAR = variance.
 
-In 2a–2c the signal normalization used each subject's entire unlabelled recording, including future windows. That defines the historical NS **Whole session** setting. In WS the same fit included test repetitions, so those WS estimates have leakage. Revision 2 reports the two documented WS corrections.
+In 2a–2b-2c the signal normalization used each subject's entire unlabelled recording, including future windows. That defines the historical NS **Whole session** setting. In WS the same fit included test repetitions, so those WS estimates have leakage. 
+The historical results have been retained for traceability. Within-subject scores used normalization statistics from held-out repetitions and are excluded from valid performance comparisons. 
+Revision 2 reports the two documented WS corrections.
 
 | # | Date | What changed & why (one line) | Primary metric **with spread** | Better than previous? | If not — why it was kept | Commit |
 |---|---|---|---|---|---|---|
