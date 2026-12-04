@@ -165,13 +165,13 @@ The smoothed ensemble gained about 0.002 in mean NS subject macro-F1 over the un
 
 | | Value | Under what split |
 |---|---|---|
-| Primary metric, development (mean + spread) |  |  |
-| Secondary metrics (macro-F1 / balanced accuracy / per-class recall) |  |  |
-| Held-out set — **scored once, never tuned against** |  |  |
-| Supplied baseline, same harness |  |  |
-| Yardstick from the dataset card (human ceiling / benchmark / chance) |  |  |
-| **Configurations compared** before settling (a number) |  | on DEV folds / on the evaluation folds — say which |
-| How option comparison was kept separate from final reporting |  | *e.g.* "separate DEV groups" / "budget of 6, fixed in advance" |
+| Primary metric, development (mean + spread) | Across 22 subjects, pipeline #31 achieved a mean macro-F1 of **0.19301 ± 0.05895** new-subject (NS) and **0.76155 ± 0.04109** within-subject (WS). Across the five NS folds, the registered mean was **0.21255 ± 0.01784**. Both spreads use sample SD. [Expected score](../EXPECTED_SCORE.md) | S1–S22. NS used five folds grouped by subject, with each subject held out once and no calibration. WS held out repetitions in five folds per subject. |
+| Secondary metrics (macro-F1 / balanced accuracy / per-class recall) | **NS** - pooled macro-F1 0.21868, balanced accuracy 0.22366, accuracy 0.22410, Cohen’s κ 0.15339. Recall for g01–g12 in order was 0.223, 0.485, 0.188, 0.281, 0.222, 0.199, 0.183, 0.271, 0.090, 0.230, 0.222, 0.088.<br>**WS** - pooled macro-F1 0.75819, balanced accuracy 0.75698, accuracy 0.75808, Cohen’s κ 0.73594. Recall in the same order was 0.800, 0.825, 0.767, 0.726, 0.773, 0.730, 0.769, 0.750, 0.660, 0.773, 0.736, 0.774. | All 60,182 out-of-fold development windows in each mode, using the splits above. [NS predictions](classifiers/rf_lda_sv/new_subject_predictions.npz) · [WS predictions](classifiers/rf_lda_sv/within_subject_predictions.npz) |
+| Held-out set — **scored once, never tuned against** | **Pooled macro-F1 0.27021** across 15,015 windows. Across five subjects, mean ± sample SD was **0.26163 ± 0.11639** (range 0.13170–0.41905).<br>Scores were 0.26815 (S23), 0.16747 (S24), 0.41905 (S25), 0.32177 (S26) and 0.13170 (S27). | Frozen pipeline #31 trained on S1–S22 and tested on S23–S27, NS with no calibration. Each prediction was matched to its true gesture by subject and epoch. [Final predictions](../predictions.csv) |
+| Supplied baseline, same harness | RF-50 achieved a mean macro-F1 of **0.17675 ± 0.05520** NS and **0.79446 ± 0.04802** WS (mean ± sample SD across 22 subjects). [Baseline results](Baseline/baseline_20261022_holdout_separated/summary.json) | Same S1–S22 development folds as pipeline #31 in each mode. |
+| Yardstick from the dataset card (human ceiling / benchmark / chance) | The card reports RF baseline macro-F1 of **0.19 NS** and **0.78 WS**. Its published within-subject accuracy benchmark is approximately **0.75–0.90**. [Dataset card](emg_ninapro_card.md) | The card’s RF benchmark used five DB1 E1 subjects (13,875 windows), holding out one subject at a time for NS and repetitions for WS. |
+| **Configurations compared** before settling (a number) | **28** distinct configurations in the numbered development runs, including RF-50. The 13 additional configurations listed below bring the documented total to **at least 41**. | S1–S22 development folds. The November grid fixed 15 alternatives plus the RF-50 reference in advance. |
+| How option comparison was kept separate from final reporting | The team reused the same development folds for model selection and development estimates. It froze pipeline #31 and registered its expected score before scoring the final CSV once. | Development and selection used S1–S22 under the revised protocol. Final NS scoring used S23–S27. The historical baseline had used all 27 subjects before the hold-out designation. |
 
 The supporting archives document the following 13 additional configurations.
 

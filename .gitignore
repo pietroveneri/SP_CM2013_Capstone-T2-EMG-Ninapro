@@ -39,6 +39,7 @@ data/raw/
 data/holdout/*
 !data/holdout/.gitkeep
 *.mat
+*.csv
 
 # output files
 outputs/*
@@ -47,3 +48,4 @@ outputs/*
 !plots/
 plots/*
 */plots/*
+
