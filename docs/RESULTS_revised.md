@@ -163,9 +163,6 @@ The smoothed ensemble gained about 0.002 in mean NS subject macro-F1 over the un
 
 ## Final numbers (fill in once, at the end)
 
-All ± values below are means with sample SD. Subject and fold summaries give equal weight to each subject or fold, respectively. Per-gesture recall pools out-of-fold predictions across windows.
-## Final numbers (fill in once, at the end)
-
 | | Value | Under what split |
 |---|---|---|
 | Primary metric, development (mean + spread) |  |  |
