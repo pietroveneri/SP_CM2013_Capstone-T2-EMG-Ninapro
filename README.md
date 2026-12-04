@@ -121,15 +121,41 @@ The supplied pipeline was rerun unchanged on **S1–S22** on 2026-10-22: 60,182 
 
 New-subject · No calibration uses five subject folds. Macro-F1 across folds is 0.190 ± 0.016. The [run archive](docs/Baseline/baseline_20261022_holdout_separated/README.md) contains predictions, fold assignments and checks. Full results and decisions are in [docs/RESULTS.md](docs/RESULTS.md).
 
-The historical all-27 baseline had no separate hold-out test and is invalid under the current protocol. Earlier exposure to S23–S27 remains disclosed in the results log. The final expected-score registration is still pending.
+The historical all-27 baseline had no separate hold-out test and is invalid under the current protocol. Earlier exposure to S23–S27 remains disclosed in the results log.
 
 ## Final evaluation
 
-Follow the [course hold-out protocol](https://github.com/farhad-abtahi/CM2013/blob/main/tracks/HOLDOUT_EVALUATION.md):
-1. Develop and cross-validate on **S1–S22 only**. `download()` and `load()` exclude S23–S27 by default; evaluation and final training call `assert_no_holdout()`.
-2. Report both evaluation modes; the final hold-out uses **new-subject macro-F1**, with subject-level splits.
-3. Freeze the final pipeline and commit a completed `EXPECTED_SCORE.md` with mean ± SD **across CV folds**, the split unit, fold count and final-model commit. The current file is an unregistered draft, not a score registration.
-4. Only then call `download_holdout("data/holdout")`, load it with `include_holdout=True`, and generate `predictions.csv` once with `write_submission()` and the frozen model. Do not score the hold-out or change the model afterwards; the instructor scores the submission.
+Pipeline #31 has a registered expected macro-F1 of **0.21255 ± 0.01784**
+(mean ± sample SD across the five S1–S22 new-subject folds, **No calibration**).
+The frozen recipe commit is `a6adbbff732e26202b7fcd138338cffa0353ad1e`.
+The submission wrapper began at `039549d`. The wrapper used by the commands
+below has Git blob ID `2ba50442c316ca340ad4b0e14da2673daec1be73`.
+See the [original registration](EXPECTED_SCORE.md).
+
+From the repository root, verify all five archived development folds:
+
+```shell
+python src/smoke_pipeline_31.py --all-folds
+```
+
+For each fold, the wrapper fits RF-40 and LDA-50 on the training subjects,
+writes a temporary CSV with `write_submission()`, then reads back its
+`record,epoch,label` rows and compares them with the archived #31 predictions.
+A full pass matches **60,182/60,182** labels. Omit `--all-folds` for the
+original fold-0 smoke test (11,263 labels).
+
+For the one-time final export under the [course hold-out protocol](https://github.com/farhad-abtahi/CM2013/blob/main/tracks/HOLDOUT_EVALUATION.md), run:
+
+```shell
+python src/smoke_pipeline_31.py --submit
+```
+
+This fits the same two branches on all S1–S22, then loads S23–S27 from
+`data/holdout/`, downloading missing recordings if needed. Both commands
+apply the same median and Savitzky–Golay filters per window and predict the
+class with the highest 50/50 mean probability. The export writes
+`predictions.csv` in the repository root and refuses to replace an existing
+file. The instructor scores the CSV.
 
 ## Repository structure
 
