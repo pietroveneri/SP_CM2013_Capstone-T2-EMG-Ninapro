@@ -8,7 +8,7 @@ NinaPro_Mat/             # relative to the repository root
 ├── s1/ ... s22/         # development: training, tuning and cross-validation
 data/
 ├── holdout/
-│   └── s23/ ... s27/    # final inference only
+│   └── s23/ ... s27/    # one-time final evaluation
 └── raw/
     ├── NinaproDB1.zip   # original source archive
     └── *.csv           # original source exports, when present
@@ -24,11 +24,13 @@ evaluate both modes on S1–S22 only. Do not load the original ZIP/CSV archives 
 cross-validation: they may contain all 27 subjects and are retained only as
 source archives.
 
-After freezing the final model and registering `EXPECTED_SCORE.md`, use
-`download_holdout("data/holdout")` if the reserved files are not already available,
-then `load("data/holdout", exercise="E1", include_holdout=True)` and
-`write_submission()` with the frozen model. Do not score the hold-out or use it
-for model selection; the instructor scores `predictions.csv`.
+After freezing the pipeline and committing `EXPECTED_SCORE.md`, use
+`download_holdout("data/holdout")` if recordings are missing. Load S23–S27 with
+`load("data/holdout", exercise="E1", include_holdout=True)` and generate
+`predictions.csv` once with `write_submission()`. The team may score that saved file once with
+`score_submission()` and submit the same CSV alongside the report for the
+instructor to grade. All tuning and model selection use S1–S22 and end before
+the final run. Pipeline #31 has completed this evaluation. [Final results](../docs/RESULTS_revised.md#final-numbers-fill-in-once-at-the-end) · [Course protocol](https://github.com/farhad-abtahi/CM2013/blob/main/tracks/HOLDOUT_EVALUATION.md#how-a-group-produces-a-submission)
 
 Dataset files are local and must not be committed to Git. See
 [`src/emg_ninapro.py`](../src/emg_ninapro.py) for loading and

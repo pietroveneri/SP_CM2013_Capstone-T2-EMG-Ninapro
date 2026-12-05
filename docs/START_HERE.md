@@ -23,9 +23,10 @@ they behave differently on EEG vs ECG vs IMU vs EMG vs CTG.
 ## The seven modules (this is what "pipeline integrity" means)
 
 For this repository's real EMG data, use **S1–S22 only** from `NinaPro_Mat` for
-development and both evaluation modes. **S23–S27** are stored separately in
-`data/holdout` and remain reserved for final frozen-model inference; do not score
-them or use the original archives in `data/raw` for CV. The [classical experiment commands](../README.md#classical-experiments)
+development and both evaluation modes. After committing the expected score, use
+the frozen model to predict **S23–S27** once. The team may score that final CSV
+once and submit it alongside the report. Keep model selection on S1–S22 and
+exclude the original archives in `data/raw` from CV. The [classical experiment commands](../README.md#classical-experiments)
 use the development recordings. The recursive E1 `.mat` loader and final
 submission flow are described in [`../data/README.md`](../data/README.md).
 
