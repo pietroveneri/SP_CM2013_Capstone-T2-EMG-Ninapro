@@ -4,25 +4,13 @@ Team project for CM2013 Biomedical Signal Processing & Data Analytics.
 
 The project investigates hand-gesture classification using the Ninapro DB1 surface-EMG dataset, with particular attention to the difference between within-subject and new-subject generalization.
 
-We update the [iteration log](docs/RESULTS.md) after each experiment to record what changed, how it performed, and why we kept or rejected the change. The [polished version of the log](docs/RESULTS_revised.md) brings those decisions and the final evaluation results together for the report.
+**Iteration #31 is the final frozen pipeline.** Each 200 ms window passes through a 3-sample median filter and a 5-sample, order-2 Savitzky–Golay filter on each channel. A Random Forest with 40 time-domain features (RF-40) and shrinkage LDA with 50 baseline features (LDA-50) each predict class probabilities. The ensemble averages them with equal weights and selects the most probable gesture.
 
-## Run a Random Forest with Savitzky–Golay smoothing
-
-From the repository root, after setup, run
-
-```shell
-python src/classifiers.py --model rf --features time_40 --preprocessing median-savgol
-```
-
-This command takes the 20-sample windows from S1–S22, applies a median filter of
-length 3 and a Savitzky–Golay filter of length 5 and order 2 to each channel,
-extracts 40 time-domain features and trains the supplied 200-tree Random Forest
-inside each fold. The filters are centred, so the decision uses samples up to
-the end of the window. The new-subject setting is **No calibration**.
+The [official experimental log](docs/RESULTS_revised.md) contains the reviewed decisions and final results. The [chronological working log](docs/RESULTS.md) records each iteration as it happened.
 
 ## Setup and data
 
-The archived development runs used 64-bit CPython 3.13.2 on Windows. In PowerShell, run
+The archived development runs used 64-bit CPython 3.13.2 on Windows. Run these setup commands from the repository root in PowerShell.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -36,6 +24,38 @@ The download reuses cached E1 files and fills in missing development subjects
 under `NinaPro_Mat/`. You can also supply the `S*_A1_E1.mat` files there yourself.
 Run `python src/emg_ninapro.py` for an offline synthetic smoke test. See
 [data layout](data/README.md).
+
+## Reproduce iteration #31
+
+Run the following commands from the repository root with the environment above active. The frozen recipe is recorded at `a6adbbff732e26202b7fcd138338cffa0353ad1e`. Revision `3939fe627703922a4c881789ea2847ba614f0e82` contains the verification and submission wrapper used below. [Expected-score registration](EXPECTED_SCORE.md)
+
+**Verify the archived new-subject predictions.** The wrapper refits #31 on the training subjects of each of the five S1–S22 folds, with no calibration on the test subjects. It writes temporary CSVs and compares the subject, epoch and predicted gesture with the development archive.
+
+```shell
+python src/smoke_pipeline_31.py --all-folds
+```
+
+A successful run ends with `Matched 60,182/60,182 CSV labels across 5 new-subject folds.` For a shorter check, `python src/smoke_pipeline_31.py` verifies the 11,263 windows in fold 0.
+
+**Reproduce both development evaluations.** This command runs the smoothed ensemble on S1–S22 using both the new-subject and within-subject splits.
+
+```shell
+python src/run_mixed_5050_median_savgol.py
+```
+
+This command rewrites the prediction arrays, `summary.json` and plots in the [#31 development archive](docs/classifiers/rf_lda_sv/). To verify the original archive, run the CSV comparison above before rebuilding it.
+
+## Final evaluation
+
+The team trained the frozen model on S1–S22 and used the following command for the one-time export on S23–S27. [Course hold-out protocol](https://github.com/farhad-abtahi/CM2013/blob/main/tracks/HOLDOUT_EVALUATION.md)
+
+```shell
+python src/smoke_pipeline_31.py --submit
+```
+
+The export writes `predictions.csv` in the repository root and stops if that file already exists. It reads S23–S27 from `data/holdout/`, downloading missing recordings if needed. The team scored the final CSV with `score_submission()`, which matches each prediction to its true gesture by `(record, epoch)`. That same CSV accompanies the report as a separate file.
+
+The registered development macro-F1 was **0.21255 ± 0.01784** across five new-subject folds (mean ± sample SD). On the final hold-out, pooled macro-F1 was **0.27021** across 15,015 windows. Mean subject macro-F1 was **0.26163 ± 0.11639** across the five subjects. [Final numbers](docs/RESULTS_revised.md#final-numbers-fill-in-once-at-the-end)
 
 ## Classical experiments
 
@@ -51,12 +71,12 @@ The feature set applies to all ten channels.
 | `time_40` | 40 | MAV, waveform length, variance and relative MAV |
 | `amplitude_20` | 20 | MAV and relative MAV |
 
-To reproduce the supplied baseline and the November smoothing experiment on the
-same test windows, run
+To reproduce the supplied RF-50 baseline, the smoothed RF-50 comparison and the smoothed RF-40 component (iteration #30) on the same development splits, run
 
 ```shell
 python src/classifiers.py --model rf --features baseline
 python src/classifiers.py --model rf --features baseline --preprocessing median-savgol
+python src/classifiers.py --model rf --features time_40 --preprocessing median-savgol
 ```
 
 The default preprocessing is `none`. All runs use the archived five subject folds
@@ -77,7 +97,7 @@ map the old option numbers to the CLI and document the historical normalization 
 | --- | --- |
 | Compare RF feature sets on archived new-subject folds and compute permutation importance | `python src/compare_feature_sets.py` |
 | Compare a baseline feature ablation against the saved subject scores | `python src/compare_baseline_ablation.py noRMS` or `python src/compare_baseline_ablation.py norFFT` |
-| Reproduce the 50/50 RF-time and LDA-baseline ensemble | `python src/run_mixed_5050.py` |
+| Reproduce the unfiltered 50/50 RF-40 and LDA-50 ensemble (iteration #26) | `python src/run_mixed_5050.py` |
 | Inspect feature distributions before and after smoothing | `python src/compare_preprocessing.py` |
 | Recompute the expanded feature figures | `python src/visualize_features.py` |
 | Verify the archived classifier, ensemble, MLP and smoothing predictions | `python src/audit/verify_replay.py` |
@@ -88,24 +108,18 @@ the full historical classifier grid and checking its outputs.
 
 ### Envelope CNN and feature MLP
 
-Install the optional envelope CNN dependencies and run the experiment from the
-repository root:
+With the project environment active, install the optional dependencies and choose a neural-network input. For the envelope CNN, run
 
 ```shell
-.venv/bin/python -m pip install -r requirements-cnn.txt
-.venv/bin/python src/MLP/run_envelope_cnn.py
+python -m pip install -r requirements-cnn.txt
+python src/MLP/run_envelope_cnn.py --input envelope
 ```
 
-On Windows PowerShell, use `.venv\Scripts\python.exe` in place of
-`.venv/bin/python` in these commands.
-
-Use `--input 60` for the 60-feature MLP (or `40` or `20` for the other
-feature sets). Each run writes to a fresh directory under `outputs/`, such as
-`outputs/mlp_60`. Use `--output-dir PATH` to choose another run directory.
-Generate figures from a run with, for example:
+To train the 60-feature MLP and plot that run, use the same output directory for both commands. The training command requires a fresh directory. The other MLP inputs are `40` and `20`.
 
 ```shell
-.venv/bin/python src/MLP/plot_envelope_cnn.py outputs/mlp_60
+python src/MLP/run_envelope_cnn.py --input 60 --output-dir outputs/mlp_60
+python src/MLP/plot_envelope_cnn.py outputs/mlp_60
 ```
 
 On Intel macOS, where newer PyTorch wheels are unavailable, this installs
@@ -114,7 +128,7 @@ versions. Other platforms use PyTorch 2.15.0 with NumPy 2.
 
 ## Development baseline — hold-out separated
 
-The supplied pipeline was rerun unchanged on **S1–S22** on 2026-10-22: 60,182 windows per mode. **S23–S27 were neither read nor scored** and remain reserved for final inference.
+The supplied pipeline was rerun unchanged on **S1–S22** on 2026-10-22, using 60,182 windows per mode. This baseline used development subjects only.
 
 | Evaluation mode | Mean subject macro-F1 ± sample SD | Pooled macro-F1 |
 | --- | --- | --- |
@@ -125,52 +139,18 @@ New-subject · No calibration uses five subject folds. Macro-F1 across folds is 
 
 The historical all-27 baseline had no separate hold-out test and is invalid under the current protocol. Earlier exposure to S23–S27 remains disclosed in the results log.
 
-## Final evaluation
-
-Pipeline #31 has a registered expected macro-F1 of **0.21255 ± 0.01784**
-(mean ± sample SD across the five S1–S22 new-subject folds, **No calibration**).
-The frozen recipe commit is `a6adbbff732e26202b7fcd138338cffa0353ad1e`.
-The submission wrapper began at `039549d`. The wrapper used by the commands
-below has Git blob ID `2ba50442c316ca340ad4b0e14da2673daec1be73`.
-See the [original registration](EXPECTED_SCORE.md).
-
-From the repository root, verify all five archived development folds:
-
-```shell
-python src/smoke_pipeline_31.py --all-folds
-```
-
-For each fold, the wrapper fits RF-40 and LDA-50 on the training subjects,
-writes a temporary CSV with `write_submission()`, then reads back its
-`record,epoch,label` rows and compares them with the archived #31 predictions.
-A full pass matches **60,182/60,182** labels. Omit `--all-folds` for the
-original fold-0 smoke test (11,263 labels).
-
-For the one-time final export under the [course hold-out protocol](https://github.com/farhad-abtahi/CM2013/blob/main/tracks/HOLDOUT_EVALUATION.md), run:
-
-```shell
-python src/smoke_pipeline_31.py --submit
-```
-
-This fits the same two branches on all S1–S22, then loads S23–S27 from
-`data/holdout/`, downloading missing recordings if needed. Both commands
-apply the same median and Savitzky–Golay filters per window and predict the
-class with the highest 50/50 mean probability. The export writes
-`predictions.csv` in the repository root and refuses to replace an existing
-file. The instructor scores the CSV.
-
 ## Repository structure
 
 - `src/` contains the executable workflows and their implementations. The course adapter and DB1 loader live in `src/adapter.py` and `src/emg_ninapro.py`.
-- `docs/` contains both versions of the results log, original classifier logs and figures, archived predictions, and fold definitions.
-- `outputs/` holds local reproductions. `NinaPro_Mat/` supplies the development recordings. `data/holdout/` is reserved for final inference.
+- `docs/` contains the experimental logs, original classifier logs and figures, archived development predictions, and fold definitions.
+- `outputs/` holds local experiment outputs. `NinaPro_Mat/` supplies the development recordings. `data/holdout/` holds the five subjects used for the final export.
 - [Notes](Notes/) and [Reference](Reference/) contain course and background material. The [original code guide](Notes/Capstone%20Project%20-%20Quick%20Guide%20to%20all%20Code.pdf) describes an earlier repository layout. For current paths and commands, see [Classical experiments](#classical-experiments).
 
 Each experiment or isolated change is developed on a short-lived branch:
 ```
 git switch main
 git pull
-git switch -c experiment/<name>
+git switch -c experiment/normalization
 ```
 After completing the experiment:
 ```
@@ -187,5 +167,5 @@ For every experimental iteration:
 3. Keep the prescribed group-aware validation.
 4. Evaluate both within-subject and new-subject performance.
 5. Report the metric together with its spread.
-6. Add the result and decision to the [iteration log](docs/RESULTS.md).
+6. Add the result and decision to the [working iteration log](docs/RESULTS.md).
 7. Record negative or rejected experiments as well as successful ones.

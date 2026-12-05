@@ -8,6 +8,12 @@ The historical baseline included S23–S27 in training and cross-validation befo
 
 Development used Ninapro DB1 exercise E1, 12 gestures (g01–g12), rest excluded, and 60,182 windows per mode. New-subject evaluation held out subjects in five folds. Within-subject evaluation held out repetitions in five folds per subject (110 folds). Each development subject contributed one out-of-fold score to the subject mean.
 
+### Final CSV provenance and submission history
+
+- **4 December 2026.** The team registered the expected score and identified `a6adbbf` as the frozen revision of pipeline #31. The team later dated the original `predictions.csv` to that day's final run on S23–S27, after training on S1–S22. [Registration](https://github.com/pietroveneri/SP_CM2013_Capstone-T2-EMG-Ninapro/commit/86768190d88ae6926b03f1c41528f733cf93f82f) · [Team's account of the export](https://github.com/pietroveneri/SP_CM2013_Capstone-T2-EMG-Ninapro/commit/56b278f46f875b4e3a10ebf1f9bb5f2814e2e3fb)
+- **5 December 2026.** The team committed the scores from the original CSV's 15,015 predictions and added `*.csv` to `.gitignore`. The original file stayed outside Git. [Results commit](https://github.com/pietroveneri/SP_CM2013_Capstone-T2-EMG-Ninapro/commit/e415063b03be5255775acf41e7f52a814c985054)
+- **5 December 2026.** The team recorded its plan to submit that same CSV as a separate file alongside the report. The repository contains no upload receipt or checksum for a submitted copy. Whether the upload took place remains unverified. [Submission note](https://github.com/pietroveneri/SP_CM2013_Capstone-T2-EMG-Ninapro/commit/56b278f46f875b4e3a10ebf1f9bb5f2814e2e3fb)
+
 ## Iteration log
 
 **Reading the scores.** NS = new-subject · **No calibration**, except where marked **Whole session**. WS = within-subject with held-out repetitions. Each score is mean macro-F1 ± sample standard deviation (SD) across 22 equally weighted development subjects. Parentheses give the subject range where the original log reports it. “Yes” means a higher mean than the named reference in that mode. The numbers in parentheses refer to the [original iteration log](RESULTS.md).
@@ -182,3 +188,4 @@ The supporting archives document the following 13 additional configurations.
 - One RF-50 run with window smoothing and no signal normalization. [RF-50 smoothing archive](Preprocessing/no_normalization_audit_20261119/)
 
 *Grading: `CAPSTONE_REPORT_RUBRIC.md` (team, 30 pts) and `INDIVIDUAL_ASSESSMENT.md` (individual, 10 pts).*
+> **2026-12-05** — Across the 22 development subjects, filtering raised mean new-subject macro-F1 from 0.191 (#26) to 0.193 (#31), a negligible gain of about 0.002 relative to the between-subject SD of 0.059.

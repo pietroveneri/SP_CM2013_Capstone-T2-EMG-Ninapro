@@ -22,11 +22,13 @@ From **10-channel surface EMG** of the forearm, classify which **hand gesture** 
 - **Development subjects:** S1–S22 in `NinaPro_Mat/s1`–`s22`. The loader recursively
   reads E1 `.mat` files and excludes S23–S27 by default. Folder names may be
   lowercase; recording groups are uppercase IDs matching the adapter's hold-out guards.
-- **Reserved hold-out:** S23–S27 in `data/holdout/s23`–`s27`, for final inference
-  only after freezing the model and registering `EXPECTED_SCORE.md`. Then use
+- **Reserved hold-out:** S23–S27 in `data/holdout/s23`–`s27`. Freeze the model
+  and commit `EXPECTED_SCORE.md` before the final evaluation. Then use
   `download_holdout("data/holdout")` if needed, `load("data/holdout",
-  include_holdout=True)`, and `write_submission()` with the frozen model. Do not
-  score it. Original ZIP/CSV archives in `data/raw` may contain every subject and
+  include_holdout=True)`, and `write_submission()` once with the frozen model.
+  The team may score the saved CSV once with `score_submission()` and report
+  those metrics. Submit that same file and keep all tuning on S1–S22.
+  Original ZIP/CSV archives in `data/raw` may contain every subject and
   must not be loaded for CV. See [`../data/README.md`](../data/README.md).
 
 ## 3. What you are given (do not rebuild these)

@@ -14,4 +14,4 @@
 
 Complete and commit this file after freezing the final pipeline and before final hold-out access. Keep the existing per-subject spread separate from the required across-fold statistic.
 
-After registration, download into `data/holdout`, load with `include_holdout=True`, and write `predictions.csv` once using the frozen model. Do not score the hold-out or update the model afterwards.
+After registration, the frozen model produces one `predictions.csv` for S23–S27. The team may score that file once and submit the same file with the report. All model selection and tuning must finish before this final evaluation. [Course protocol](https://github.com/farhad-abtahi/CM2013/blob/main/tracks/HOLDOUT_EVALUATION.md#how-a-group-produces-a-submission)

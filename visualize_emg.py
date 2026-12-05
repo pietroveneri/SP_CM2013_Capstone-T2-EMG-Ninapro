@@ -3,6 +3,9 @@
 Example: python visualize_emg.py --subject 19 --channel 1 --seconds 20
 To save only the PNG: python visualize_emg.py --no-show
 
+To compare the raw and filtered signals, run
+    python visualize_preprocessing.py --subject 19 --channel 1 --seconds 20
+
 The Fourier panel uses the same selected channel and time interval.
 """
 
@@ -15,10 +18,6 @@ import numpy as np
 from scipy.io import loadmat
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
-
-# To visualize filtered data using our child class change_filters.py, uncomment the lines below:
-# from change_filters import TeamEMGTrack as EMGNinaproTrack
-# track = EMGNinaproTrack()
 
 
 def fourier_amplitude(signal, fs):
