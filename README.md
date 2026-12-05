@@ -4,6 +4,8 @@ Team project for CM2013 Biomedical Signal Processing & Data Analytics.
 
 The project investigates hand-gesture classification using the Ninapro DB1 surface-EMG dataset, with particular attention to the difference between within-subject and new-subject generalization.
 
+We update the [iteration log](docs/RESULTS.md) after each experiment to record what changed, how it performed, and why we kept or rejected the change. The [polished version of the log](docs/RESULTS_revised.md) brings those decisions and the final evaluation results together for the report.
+
 ## Run a Random Forest with Savitzky–Golay smoothing
 
 From the repository root, after setup, run
@@ -119,7 +121,7 @@ The supplied pipeline was rerun unchanged on **S1–S22** on 2026-10-22: 60,182 
 | Within-subject | 0.794 ± 0.048 | 0.793 |
 | New-subject · No calibration | 0.177 ± 0.055 | 0.196 |
 
-New-subject · No calibration uses five subject folds. Macro-F1 across folds is 0.190 ± 0.016. The [run archive](docs/Baseline/baseline_20261022_holdout_separated/README.md) contains predictions, fold assignments and checks. Full results and decisions are in [docs/RESULTS.md](docs/RESULTS.md).
+New-subject · No calibration uses five subject folds. Macro-F1 across folds is 0.190 ± 0.016. The [run archive](docs/Baseline/baseline_20261022_holdout_separated/README.md) contains predictions, fold assignments and checks.
 
 The historical all-27 baseline had no separate hold-out test and is invalid under the current protocol. Earlier exposure to S23–S27 remains disclosed in the results log.
 
@@ -160,7 +162,7 @@ file. The instructor scores the CSV.
 ## Repository structure
 
 - `src/` contains the executable workflows and their implementations. The course adapter and DB1 loader live in `src/adapter.py` and `src/emg_ninapro.py`.
-- `docs/` contains the results log, original classifier logs and figures, archived predictions, and fold definitions. See [results](docs/RESULTS.md).
+- `docs/` contains both versions of the results log, original classifier logs and figures, archived predictions, and fold definitions.
 - `outputs/` holds local reproductions. `NinaPro_Mat/` supplies the development recordings. `data/holdout/` is reserved for final inference.
 - [Notes](Notes/) and [Reference](Reference/) contain course and background material. The [original code guide](Notes/Capstone%20Project%20-%20Quick%20Guide%20to%20all%20Code.pdf) describes an earlier repository layout. For current paths and commands, see [Classical experiments](#classical-experiments).
 
@@ -185,5 +187,5 @@ For every experimental iteration:
 3. Keep the prescribed group-aware validation.
 4. Evaluate both within-subject and new-subject performance.
 5. Report the metric together with its spread.
-6. Update docs/RESULTS.md.
+6. Add the result and decision to the [iteration log](docs/RESULTS.md).
 7. Record negative or rejected experiments as well as successful ones.
